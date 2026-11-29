@@ -17,6 +17,10 @@ export interface NoteBarProps {
   /** Called by the trash button in the editor (shown only for a saved
    * note). */
   onDelete: () => void
+  /** Called with the draft on every keystroke, so a note is kept even when
+   * the editor goes away without Done (the sheet closed, the page turned).
+   * Empty text should remove the note, as with `onSave`. */
+  onDraftChange?: (text: string) => void
   /** Resets the editor when it changes (the segment the note belongs to):
    * paging to another note closes it. */
   noteKey?: string
@@ -52,6 +56,7 @@ export const NoteBar: React.FunctionComponent<NoteBarProps> = ({
   note,
   onSave,
   onDelete,
+  onDraftChange,
   noteKey,
   addLabel = 'Add a note…',
   editLabel = 'Edit note',
@@ -86,7 +91,10 @@ export const NoteBar: React.FunctionComponent<NoteBarProps> = ({
         <TextField
           variant="boxed"
           value={draft}
-          onChangeText={setDraft}
+          onChangeText={(text) => {
+            setDraft(text)
+            onDraftChange?.(text)
+          }}
           placeholder={addLabel}
           accessibilityLabel={fieldLabel}
           multiline
