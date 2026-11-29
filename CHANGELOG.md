@@ -1,3 +1,10 @@
+# [0.46.0](https://github.com/BeezyWorks/design-system/compare/v0.45.1...v0.46.0) (2026-11-29)
+
+
+### Features
+
+* **note-bar:** onDraftChange, to keep a note typed without Done ([8be77be](https://github.com/BeezyWorks/design-system/commit/8be77be66c051754cc36b70dd6ea5b99f739e3f6))
+
 ## [0.45.1](https://github.com/BeezyWorks/design-system/compare/v0.45.0...v0.45.1) (2026-11-24)
 
 
