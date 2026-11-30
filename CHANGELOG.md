@@ -1,3 +1,10 @@
+## [0.47.1](https://github.com/BeezyWorks/design-system/compare/v0.47.0...v0.47.1) (2026-11-30)
+
+
+### Bug Fixes
+
+* **fonts:** draw te'amim in the bold frank face ([0667341](https://github.com/BeezyWorks/design-system/commit/06673412f71b3da3ae5d51c386159080a9642908))
+
 # [0.47.0](https://github.com/BeezyWorks/design-system/compare/v0.46.0...v0.47.0) (2026-11-30)
 
 
