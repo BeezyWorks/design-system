@@ -1,3 +1,10 @@
+# [0.47.0](https://github.com/BeezyWorks/design-system/compare/v0.46.0...v0.47.0) (2026-11-30)
+
+
+### Features
+
+* **typography:** add Shofar typeface ([318231b](https://github.com/BeezyWorks/design-system/commit/318231ba4c1e9ab8d1c540bbfa5cfc45bfbf07be))
+
 # [0.46.0](https://github.com/BeezyWorks/design-system/compare/v0.45.1...v0.46.0) (2026-11-29)
 
 
