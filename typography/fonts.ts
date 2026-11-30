@@ -42,6 +42,8 @@ import {FontFamily} from './fontFamily'
 export const DesignFonts = {
   [FontFamily.TaameyFrank]: require('../assets/fonts/frank.ttf'),
   [FontFamily.TaameyFrankBold]: require('../assets/fonts/TaameyFrankCLM-Bold.ttf'),
+  [FontFamily.Shofar]: require('../assets/fonts/shofar.ttf'),
+  [FontFamily.ShofarBold]: require('../assets/fonts/shofar-bold.ttf'),
   [FontFamily.MekorotVilna]: require('../assets/fonts/vilna.ttf'),
   [FontFamily.MekorotVilnaBold]: require('../assets/fonts/vilna-bold.ttf'),
   [FontFamily.EzraSIL]: require('../assets/fonts/ezra.ttf'),

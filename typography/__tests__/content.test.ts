@@ -72,6 +72,7 @@ describe('resolveContentText', () => {
       'Hadasim',
       'Mekorot Vilna',
       'Cardo',
+      'Shofar',
       'Frank Ruhl Libre',
       'Noto Serif Hebrew',
       'Rubik',

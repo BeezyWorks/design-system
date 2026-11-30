@@ -22,6 +22,7 @@ describe('font registry', () => {
     expect(FontFamily.EzraSIL).toBe('Ezra SIL SR')
     expect(FontFamily.Hadasim).toBe('Hadasim CLM')
     expect(FontFamily.David).toBe('David CLM')
+    expect(FontFamily.Shofar).toBe('Shofar')
     expect(FontFamily.Cardo).toBe('Cardo_400Regular')
   })
 })
