@@ -7,6 +7,10 @@ export const FontFamily = {
   // Hebrew liturgical / reading faces
   TaameyFrank: 'Taamey Frank CLM',
   TaameyFrankBold: 'TaameyFrankCLM-Bold',
+  // Shofar ships a Demi-Bold with transparent te'amim, so its bold is generated
+  // from the regular (see README).
+  Shofar: 'Shofar',
+  ShofarBold: 'Shofar Bold',
   MekorotVilna: 'Mekorot-Vilna',
   MekorotVilnaBold: 'Mekorot-Vilna-Bold',
   EzraSIL: 'Ezra SIL SR',
