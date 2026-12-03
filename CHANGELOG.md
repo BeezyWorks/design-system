@@ -1,3 +1,10 @@
+## [0.47.2](https://github.com/BeezyWorks/design-system/compare/v0.47.1...v0.47.2) (2026-12-03)
+
+
+### Bug Fixes
+
+* **segmented-control:** scroll sideways instead of wrapping ([3bf42db](https://github.com/BeezyWorks/design-system/commit/3bf42dba0a859dd8aae294523a9a339ab4140c54))
+
 ## [0.47.1](https://github.com/BeezyWorks/design-system/compare/v0.47.0...v0.47.1) (2026-11-30)
 
 
