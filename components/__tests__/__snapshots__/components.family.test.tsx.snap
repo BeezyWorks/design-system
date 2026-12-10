@@ -748,9 +748,7 @@ exports[`family component behavior Header with a center slot 1`] = `
       }
     }
   >
-    <ViewManagerAdapter_ExpoGlassEffect
-      glassEffectStyle="regular"
-      isInteractive={true}
+    <View
       style={
         {
           "borderRadius": 20,
@@ -760,6 +758,19 @@ exports[`family component behavior Header with a center slot 1`] = `
         }
       }
     >
+      <ViewManagerAdapter_ExpoGlassEffect
+        glassEffectStyle="regular"
+        pointerEvents="none"
+        style={
+          {
+            "bottom": 0,
+            "left": 0,
+            "position": "absolute",
+            "right": 0,
+            "top": 0,
+          }
+        }
+      />
       <View
         accessibilityLabel="Back"
         accessibilityRole="button"
@@ -885,7 +896,7 @@ exports[`family component behavior Header with a center slot 1`] = `
           </RNSVGGroup>
         </RNSVGSvgView>
       </View>
-    </ViewManagerAdapter_ExpoGlassEffect>
+    </View>
   </View>
 </View>
 `;
