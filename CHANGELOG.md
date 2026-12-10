@@ -1,3 +1,10 @@
+## [0.47.3](https://github.com/BeezyWorks/design-system/compare/v0.47.2...v0.47.3) (2026-12-10)
+
+
+### Bug Fixes
+
+* **bottom-sheet:** stop the header swipe from swallowing Cancel/Save taps ([d06ee88](https://github.com/BeezyWorks/design-system/commit/d06ee887aaed0a530f5bd66a1574f76cda1dbadc))
+
 ## [0.47.2](https://github.com/BeezyWorks/design-system/compare/v0.47.1...v0.47.2) (2026-12-03)
 
 
