@@ -1,3 +1,10 @@
+# [0.49.0](https://github.com/BeezyWorks/design-system/compare/v0.48.0...v0.49.0) (2026-12-14)
+
+
+### Features
+
+* **overflow-menu:** add a ⋯ button that drops a menu from itself ([03af017](https://github.com/BeezyWorks/design-system/commit/03af017482a5ae71947168c5ab1153d3b75b6d27))
+
 # [0.48.0](https://github.com/BeezyWorks/design-system/compare/v0.47.3...v0.48.0) (2026-12-14)
 
 
