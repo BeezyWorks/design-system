@@ -18,3 +18,9 @@ export const Shul = createLucideIcon('shul', [
   ['path', {d: 'M12 9l4.76 8.25H7.24z', key: 'star-up'}],
   ['path', {d: 'M12 20l-4.76-8.25h9.52z', key: 'star-down'}],
 ])
+
+/** Two wedding rings, linked: Even HaEzer (the laws of marriage). */
+export const Rings = createLucideIcon('rings', [
+  ['circle', {cx: '9', cy: '13', r: '5', key: 'ring-a'}],
+  ['circle', {cx: '15', cy: '13', r: '5', key: 'ring-b'}],
+])
