@@ -21,7 +21,8 @@ describe('Text faded', () => {
   it('keeps half its color', () => {
     const plain = renderWithTheme(<Text>a</Text>, 'light').toJSON() as any
     const faded = renderWithTheme(<Text faded>a</Text>, 'light').toJSON() as any
-    const colorOf = (n: any) => Object.assign({}, ...[n.props.style].flat(9).filter(Boolean)).color
+    const colorOf = (n: any) =>
+      Object.assign({}, ...[n.props.style].flat(9).filter(Boolean)).color
     expect(colorOf(faded)).toBe(fadeColor(colorOf(plain), 0.5))
   })
 })
@@ -39,7 +40,9 @@ describe('FloatingCard', () => {
     )
     const r = renderWithTheme(ui(false), 'light')
     const closers = r.root.findAll(
-      (n) => n.props.accessibilityLabel === 'Close' && typeof n.props.onPress === 'function',
+      (n) =>
+        n.props.accessibilityLabel === 'Close' &&
+        typeof n.props.onPress === 'function',
     )
     act(() => closers[closers.length - 1].props.onPress())
     expect(dismiss).toHaveBeenCalled()
