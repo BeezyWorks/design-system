@@ -1,3 +1,10 @@
+# [0.52.0](https://github.com/BeezyWorks/design-system/compare/v0.51.0...v0.52.0) (2026-12-14)
+
+
+### Features
+
+* **floating-card:** add FloatingCard and Text faded, from the siddur ([#81](https://github.com/BeezyWorks/design-system/issues/81)) ([08a4d6d](https://github.com/BeezyWorks/design-system/commit/08a4d6d6a2528fa1d8b73a782b5689a00cf6b99a))
+
 # [0.51.0](https://github.com/BeezyWorks/design-system/compare/v0.50.0...v0.51.0) (2026-12-14)
 
 
