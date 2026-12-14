@@ -124,6 +124,7 @@ export const BottomSheetModal = ({
                 onPress={dismiss}
               />
             </View>
+            {headerLeft}
             <View style={styles.fullSpacer} />
             <View style={[styles.fullSide, styles.fullSideEnd]}>
               {headerRight}
