@@ -117,7 +117,8 @@ export const BottomSheetModal = ({
           {isFull ? (
             // Full-screen header: the close X is always present, on the
             // visual left (last in JSX, since `header` is `row-reverse`),
-            // with the title centered and any `headerRight` opposite it.
+            // any `headerLeft` just inside it, the title centered and any
+            // `headerRight` opposite.
             <>
               {headerRight ?? <View style={styles.closeSlot} />}
               <View
@@ -133,13 +134,16 @@ export const BottomSheetModal = ({
                   </Text>
                 )}
               </View>
-              <View style={styles.closeSlot}>
-                <GlassIconButton
-                  inline
-                  name="close"
-                  accessibilityLabel="Close"
-                  onPress={dismiss}
-                />
+              <View style={styles.fullStart}>
+                <View style={styles.closeSlot}>
+                  <GlassIconButton
+                    inline
+                    name="close"
+                    accessibilityLabel="Close"
+                    onPress={dismiss}
+                  />
+                </View>
+                {headerLeft}
               </View>
             </>
           ) : headerLeft || headerRight ? (
@@ -231,6 +235,10 @@ const styleCreator = (
       right: 0,
       bottom: 0,
       backgroundColor: resolve(SemanticColor.SurfaceBackground),
+    },
+    fullStart: {
+      flexDirection: 'row',
+      alignItems: 'center',
     },
     closeSlot: {
       width: 44,
