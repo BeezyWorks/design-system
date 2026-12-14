@@ -49,9 +49,13 @@ import {
   RotateCw,
   Headphones,
   Shrink,
+  Sunrise,
+  CookingPot,
+  Scale,
+  BookText,
   LucideIcon,
 } from 'lucide-react-native'
-import {Shul, Tefillin} from './customIcons'
+import {Rings, Shul, Tefillin} from './customIcons'
 import {SemanticColor} from '../../colors'
 import {useResolvedColor} from '../../theme'
 
@@ -110,6 +114,11 @@ export type IconName =
   | 'skip-forward'
   | 'headphones'
   | 'shrink'
+  | 'sunrise'
+  | 'cooking-pot'
+  | 'rings'
+  | 'scale'
+  | 'book-text'
 
 const lucideIconForName: Record<IconName, LucideIcon> = {
   'calendar-today': Calendar,
@@ -168,6 +177,11 @@ const lucideIconForName: Record<IconName, LucideIcon> = {
   'skip-forward': RotateCw,
   headphones: Headphones,
   shrink: Shrink,
+  sunrise: Sunrise,
+  'cooking-pot': CookingPot,
+  rings: Rings,
+  scale: Scale,
+  'book-text': BookText,
 }
 
 // Lucide draws line glyphs only; an "active" icon (a saved bookmark) is the
