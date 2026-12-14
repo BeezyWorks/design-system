@@ -1,3 +1,10 @@
+# [0.50.0](https://github.com/BeezyWorks/design-system/compare/v0.49.0...v0.50.0) (2026-12-14)
+
+
+### Features
+
+* **icon:** add sunrise, cooking-pot, rings, scale and book-text ([#79](https://github.com/BeezyWorks/design-system/issues/79)) ([c56c33f](https://github.com/BeezyWorks/design-system/commit/c56c33f236901e060c8ccd5f3c0ad511983c4b15))
+
 # [0.49.0](https://github.com/BeezyWorks/design-system/compare/v0.48.0...v0.49.0) (2026-12-14)
 
 
