@@ -9,6 +9,8 @@ export interface FontOption<T> {
   key: string
   label: string
   typeface: T
+  /** Hebrew only: the option is ktav Rashi; its sample is drawn in it. */
+  rashiScript?: boolean
 }
 
 export type FontSwatchPickerProps = {
@@ -37,6 +39,7 @@ export const FontSwatchPicker: React.FunctionComponent<
             key={option.key}
             script="hebrew"
             typeface={option.typeface}
+            rashiScript={option.rashiScript}
             label={option.label}
             selected={option.key === selectedKey}
             onPress={() => onSelect(option.key)}
