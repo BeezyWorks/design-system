@@ -1,3 +1,10 @@
+# [0.48.0](https://github.com/BeezyWorks/design-system/compare/v0.47.3...v0.48.0) (2026-12-14)
+
+
+### Features
+
+* **bottom-sheet:** show headerLeft beside the close button on full-screen sheets ([0d01d51](https://github.com/BeezyWorks/design-system/commit/0d01d519c0fedc3d08302a9f6e0204f6625256ae))
+
 ## [0.47.3](https://github.com/BeezyWorks/design-system/compare/v0.47.2...v0.47.3) (2026-12-10)
 
 
