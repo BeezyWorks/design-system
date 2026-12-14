@@ -1,3 +1,10 @@
+# [0.51.0](https://github.com/BeezyWorks/design-system/compare/v0.50.0...v0.51.0) (2026-12-14)
+
+
+### Features
+
+* **font-swatch:** draw an option in ktav Rashi ([#80](https://github.com/BeezyWorks/design-system/issues/80)) ([fffaabc](https://github.com/BeezyWorks/design-system/commit/fffaabc8b8da76d63e760af4089c444872762a88))
+
 # [0.50.0](https://github.com/BeezyWorks/design-system/compare/v0.49.0...v0.50.0) (2026-12-14)
 
 
