@@ -79,6 +79,32 @@ describe.each(themes)('gemara components (%s theme)', (theme) => {
     )
   })
 
+  it('NoteBar without the add row, and opened from outside', () => {
+    const note = {text: 'hello', updatedAt: 1_700_000_000_000}
+    expect(
+      renderWithTheme(
+        <NoteBar showAdd={false} onSave={noop} onDelete={noop} />,
+        theme,
+      ).toJSON(),
+    ).toBeNull()
+    const open = renderWithTheme(
+      <NoteBar
+        showAdd={false}
+        editing
+        note={note}
+        onSave={noop}
+        onDelete={noop}
+      />,
+      theme,
+    )
+    expect(
+      open.root.findAll((n) => n.props.accessibilityLabel === 'Note').length,
+    ).toBeGreaterThan(0)
+    expect(
+      open.root.findAll((n) => n.props.value === 'hello').length,
+    ).toBeGreaterThan(0)
+  })
+
   it('dashed Card, Button and Stack', () => {
     expectSnapshot(
       <>

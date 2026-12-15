@@ -15,8 +15,8 @@ export interface KeyboardAvoiderProps {
  * covered: bottom padding the height of the keyboard. Fills its parent, so
  * put it around the screen/sheet body that holds the fields. Works inside a
  * `BottomSheetModal fullScreen` body (which fills the screen); a partial
- * sheet is not lifted. A no-op on web, where the browser scrolls the
- * focused field into view itself.
+ * sheet is not lifted. On web it pads by what the on-screen keyboard covers
+ * of the window (`visualViewport`), as mobile browsers don't resize for it.
  *
  * Padding is used on both native platforms: the app is edge-to-edge on
  * Android, so the window no longer resizes for the keyboard and `height`

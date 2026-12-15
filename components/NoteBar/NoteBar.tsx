@@ -1,4 +1,4 @@
-import React, {useEffect, useState} from 'react'
+import React, {useEffect, useRef, useState} from 'react'
 import {SemanticColor} from '../../colors'
 import {Button} from '../Button'
 import {Card} from '../Card'
@@ -37,6 +37,15 @@ export interface NoteBarProps {
   /** Position over the bottom of the parent. Default `true`; `false` for a
    * bar placed in flow. */
   floating?: boolean
+  /** Whether the editor is open, when something else opens it (a note
+   * button in a header); with `onEditingChange`. Left unset, the bar keeps
+   * this itself. */
+  editing?: boolean
+  onEditingChange?: (editing: boolean) => void
+  /** Without a note, the quiet "Add a note…" row. Default `true`; `false`
+   * when adding is offered elsewhere (a header button opening `editing`):
+   * then the bar shows only a saved note, or the editor. */
+  showAdd?: boolean
 }
 
 const formatEdited = (t: number) =>
@@ -65,16 +74,36 @@ export const NoteBar: React.FunctionComponent<NoteBarProps> = ({
   doneLabel = 'Done',
   editedLabel = 'Edited',
   floating = true,
+  editing: editingProp,
+  onEditingChange,
+  showAdd = true,
 }) => {
-  const [editing, setEditing] = useState(false)
-  const [draft, setDraft] = useState('')
-
-  useEffect(() => setEditing(false), [noteKey])
-
-  const startEditing = () => {
-    setDraft(note?.text ?? '')
-    setEditing(true)
+  const [editingOwn, setEditingOwn] = useState(false)
+  const editing = editingProp ?? editingOwn
+  const setEditing = (next: boolean) => {
+    if (editingProp === undefined) setEditingOwn(next)
+    if (next !== editing) onEditingChange?.(next)
   }
+  const [draft, setDraft] = useState(note?.text ?? '')
+
+  // The editor starts from the saved note, however it was opened.
+  useEffect(() => {
+    if (editing) setDraft(note?.text ?? '')
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only on opening
+  }, [editing])
+
+  // Another segment closes the editor (not on mount: a controlled bar may open open).
+  const firstKey = useRef(true)
+  useEffect(() => {
+    if (firstKey.current) {
+      firstKey.current = false
+      return
+    }
+    setEditing(false)
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- only when the segment changes
+  }, [noteKey])
+
+  const startEditing = () => setEditing(true)
 
   const frame = (children: React.ReactNode) =>
     floating ? (
@@ -127,6 +156,8 @@ export const NoteBar: React.FunctionComponent<NoteBarProps> = ({
       </Card>,
     )
   }
+
+  if (!note && !showAdd) return null
 
   return frame(
     note ? (
