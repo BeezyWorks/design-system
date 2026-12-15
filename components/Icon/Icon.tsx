@@ -53,6 +53,15 @@ import {
   CookingPot,
   Scale,
   BookText,
+  NotebookPen,
+  Maximize2,
+  Minimize2,
+  PanelRightClose,
+  PanelRightOpen,
+  PanelLeftClose,
+  PanelLeftOpen,
+  PanelBottomClose,
+  PanelBottomOpen,
   LucideIcon,
 } from 'lucide-react-native'
 import {Rings, Shul, Tefillin} from './customIcons'
@@ -119,6 +128,15 @@ export type IconName =
   | 'rings'
   | 'scale'
   | 'book-text'
+  | 'note'
+  | 'maximize'
+  | 'minimize'
+  | 'panel-right-close'
+  | 'panel-right-open'
+  | 'panel-left-close'
+  | 'panel-left-open'
+  | 'panel-bottom-close'
+  | 'panel-bottom-open'
 
 const lucideIconForName: Record<IconName, LucideIcon> = {
   'calendar-today': Calendar,
@@ -182,6 +200,17 @@ const lucideIconForName: Record<IconName, LucideIcon> = {
   rings: Rings,
   scale: Scale,
   'book-text': BookText,
+  note: NotebookPen,
+  // A pane grown to take the room and back again (diagonal arrows out / in).
+  maximize: Maximize2,
+  minimize: Minimize2,
+  // A pane folded to a strip at that edge, and opened from it.
+  'panel-right-close': PanelRightClose,
+  'panel-right-open': PanelRightOpen,
+  'panel-left-close': PanelLeftClose,
+  'panel-left-open': PanelLeftOpen,
+  'panel-bottom-close': PanelBottomClose,
+  'panel-bottom-open': PanelBottomOpen,
 }
 
 // Lucide draws line glyphs only; an "active" icon (a saved bookmark) is the
