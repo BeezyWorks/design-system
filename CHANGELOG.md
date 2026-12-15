@@ -1,3 +1,10 @@
+## [0.54.1](https://github.com/BeezyWorks/design-system/compare/v0.54.0...v0.54.1) (2026-12-15)
+
+
+### Bug Fixes
+
+* **keyboard-avoider:** measure the keyboard overlap in the window so a sheet body is lifted fully ([7421065](https://github.com/BeezyWorks/design-system/commit/74210656c97ca59283c369eafade83307277ac0d))
+
 # [0.54.0](https://github.com/BeezyWorks/design-system/compare/v0.53.1...v0.54.0) (2026-12-15)
 
 
