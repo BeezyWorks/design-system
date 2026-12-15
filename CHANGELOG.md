@@ -1,3 +1,10 @@
+## [0.53.1](https://github.com/BeezyWorks/design-system/compare/v0.53.0...v0.53.1) (2026-12-15)
+
+
+### Bug Fixes
+
+* **chip-scroller:** fill the strip so a few chips sit at its start edge ([10d4f09](https://github.com/BeezyWorks/design-system/commit/10d4f09dde46aaab99e1615e9f97fa4a5007a8ff))
+
 # [0.53.0](https://github.com/BeezyWorks/design-system/compare/v0.52.0...v0.53.0) (2026-12-15)
 
 
