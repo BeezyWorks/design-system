@@ -275,6 +275,11 @@ exports[`family component behavior ChipScroller 1`] = `
   onLayout={[Function]}
 >
   <RCTScrollView
+    contentContainerStyle={
+      {
+        "flexGrow": 1,
+      }
+    }
     horizontal={true}
     onContentSizeChange={[Function]}
     onScroll={[Function]}
@@ -294,7 +299,7 @@ exports[`family component behavior ChipScroller 1`] = `
               "borderWidth": undefined,
               "bottom": undefined,
               "flexDirection": "row-reverse",
-              "flexGrow": undefined,
+              "flexGrow": 1,
               "flexWrap": undefined,
               "gap": 4,
               "height": undefined,
