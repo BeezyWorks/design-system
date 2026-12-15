@@ -1,7 +1,7 @@
 import React from 'react'
 import {act} from 'react-test-renderer'
 import PagerView from 'react-native-pager-view'
-import {KeyboardAvoidingView} from 'react-native'
+import {Keyboard, Platform, View} from 'react-native'
 import {DetailOverlay} from '../DetailOverlay'
 import {Chip} from '../Chip'
 import {KeyboardAvoider} from '../KeyboardAvoider'
@@ -62,17 +62,36 @@ describe('ViewPager drag state', () => {
 })
 
 describe('KeyboardAvoider', () => {
-  it('pads for the keyboard on native and forwards offset', () => {
+  it('pads by the keyboard overlap measured in the window, less offset', () => {
+    const listeners: Record<string, (e: unknown) => void> = {}
+    const add = jest.spyOn(Keyboard, 'addListener').mockImplementation(((
+      event: string,
+      fn: (e: unknown) => void,
+    ) => {
+      listeners[event] = fn
+      return {remove: noop}
+    }) as never)
     const tree = renderWithTheme(
       <KeyboardAvoider offset={12}>
         <Text>Field</Text>
       </KeyboardAvoider>,
       'light',
     )
-    const view = tree.root.findByType(KeyboardAvoidingView)
-    expect(view.props.behavior).toBe('padding')
-    expect(view.props.keyboardVerticalOffset).toBe(12)
-    expect(view.props.enabled).toBe(true)
+    const view = tree.root.findAllByType(View)[0]
+    // A body under a sheet header: top at 110, bottom at 810 in the window.
+    ;(view.instance as {measureInWindow: unknown}).measureInWindow = (
+      cb: (x: number, y: number, w: number, h: number) => void,
+    ) => cb(0, 110, 390, 700)
+    const show =
+      Platform.OS === 'ios' ? 'keyboardWillChangeFrame' : 'keyboardDidShow'
+    act(() => {
+      listeners[show]({endCoordinates: {screenY: 500}, duration: 0})
+    })
+    const padded = tree.root.findAllByType(View)[0]
+    expect(padded.props.style).toEqual(
+      expect.arrayContaining([{paddingBottom: 810 - (500 - 12)}]),
+    )
+    add.mockRestore()
   })
 })
 
