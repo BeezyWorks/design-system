@@ -1,3 +1,10 @@
+# [0.53.0](https://github.com/BeezyWorks/design-system/compare/v0.52.0...v0.53.0) (2026-12-15)
+
+
+### Features
+
+* **icon:** note, maximize/minimize and panel open/close glyphs ([#82](https://github.com/BeezyWorks/design-system/issues/82)) ([f3143eb](https://github.com/BeezyWorks/design-system/commit/f3143eba3a61c89b0041faa4f0f303a76de2f649))
+
 # [0.52.0](https://github.com/BeezyWorks/design-system/compare/v0.51.0...v0.52.0) (2026-12-14)
 
 
