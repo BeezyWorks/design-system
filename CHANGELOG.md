@@ -1,3 +1,10 @@
+# [0.54.0](https://github.com/BeezyWorks/design-system/compare/v0.53.1...v0.54.0) (2026-12-15)
+
+
+### Features
+
+* **note-bar:** editing opened from outside, and no add row when adding is offered elsewhere ([#83](https://github.com/BeezyWorks/design-system/issues/83)) ([286914c](https://github.com/BeezyWorks/design-system/commit/286914c0b003c5ed0c152b794ec53e50e3979172))
+
 ## [0.53.1](https://github.com/BeezyWorks/design-system/compare/v0.53.0...v0.53.1) (2026-12-15)
 
 
