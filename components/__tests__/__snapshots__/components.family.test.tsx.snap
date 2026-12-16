@@ -5301,6 +5301,75 @@ exports[`family components (dark theme) Slider 1`] = `
 </View>
 `;
 
+exports[`family components (dark theme) Slider right to left 1`] = `
+<View
+  accessibilityLabel="Font size"
+  accessibilityRole="adjustable"
+  accessibilityValue={
+    {
+      "max": 28,
+      "min": 14,
+      "now": 19,
+    }
+  }
+  collapsable={false}
+  onLayout={[Function]}
+  style={
+    {
+      "height": 22,
+      "justifyContent": "center",
+    }
+  }
+>
+  <View
+    style={
+      {
+        "backgroundColor": "#4A443B",
+        "borderRadius": 2,
+        "height": 4,
+        "overflow": "hidden",
+      }
+    }
+  >
+    <View
+      style={
+        {
+          "alignSelf": "flex-end",
+          "backgroundColor": "#6DA8F5",
+          "height": "100%",
+          "width": "35.714285714285715%",
+        }
+      }
+    />
+  </View>
+  <View
+    pointerEvents="none"
+    style={
+      [
+        {
+          "backgroundColor": "#6DA8F5",
+          "borderRadius": 11,
+          "height": 22,
+          "left": 0,
+          "position": "absolute",
+          "width": 22,
+        },
+        {
+          "elevation": 6,
+          "shadowColor": "#000000",
+          "shadowOffset": {
+            "height": 2,
+            "width": 0,
+          },
+          "shadowOpacity": 0.25,
+          "shadowRadius": 3.84,
+        },
+      ]
+    }
+  />
+</View>
+`;
+
 exports[`family components (dark theme) StatCard, compact and large, in a Grid 1`] = `
 <View
   style={
@@ -10172,6 +10241,75 @@ exports[`family components (light theme) Slider 1`] = `
     <View
       style={
         {
+          "backgroundColor": "#3E7FD1",
+          "height": "100%",
+          "width": "35.714285714285715%",
+        }
+      }
+    />
+  </View>
+  <View
+    pointerEvents="none"
+    style={
+      [
+        {
+          "backgroundColor": "#3E7FD1",
+          "borderRadius": 11,
+          "height": 22,
+          "left": 0,
+          "position": "absolute",
+          "width": 22,
+        },
+        {
+          "elevation": 6,
+          "shadowColor": "#000000",
+          "shadowOffset": {
+            "height": 2,
+            "width": 0,
+          },
+          "shadowOpacity": 0.25,
+          "shadowRadius": 3.84,
+        },
+      ]
+    }
+  />
+</View>
+`;
+
+exports[`family components (light theme) Slider right to left 1`] = `
+<View
+  accessibilityLabel="Font size"
+  accessibilityRole="adjustable"
+  accessibilityValue={
+    {
+      "max": 28,
+      "min": 14,
+      "now": 19,
+    }
+  }
+  collapsable={false}
+  onLayout={[Function]}
+  style={
+    {
+      "height": 22,
+      "justifyContent": "center",
+    }
+  }
+>
+  <View
+    style={
+      {
+        "backgroundColor": "#D8D2C4",
+        "borderRadius": 2,
+        "height": 4,
+        "overflow": "hidden",
+      }
+    }
+  >
+    <View
+      style={
+        {
+          "alignSelf": "flex-end",
           "backgroundColor": "#3E7FD1",
           "height": "100%",
           "width": "35.714285714285715%",
