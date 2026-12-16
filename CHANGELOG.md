@@ -1,3 +1,10 @@
+# [0.55.0](https://github.com/BeezyWorks/design-system/compare/v0.54.1...v0.55.0) (2026-12-16)
+
+
+### Features
+
+* **icon:** add turtle and rabbit glyphs for slow and fast ([#84](https://github.com/BeezyWorks/design-system/issues/84)) ([6f08a12](https://github.com/BeezyWorks/design-system/commit/6f08a1245a0935e81a9018b0e4075c8133c4784a))
+
 ## [0.54.1](https://github.com/BeezyWorks/design-system/compare/v0.54.0...v0.54.1) (2026-12-15)
 
 
