@@ -1,3 +1,10 @@
+# [0.56.0](https://github.com/BeezyWorks/design-system/compare/v0.55.0...v0.56.0) (2026-12-16)
+
+
+### Features
+
+* **slider:** run right to left in an RtlScope or with rtl ([#85](https://github.com/BeezyWorks/design-system/issues/85)) ([b0b99dd](https://github.com/BeezyWorks/design-system/commit/b0b99ddd14a4f65c61899d6bd6ebdeaf21e954a8))
+
 # [0.55.0](https://github.com/BeezyWorks/design-system/compare/v0.54.1...v0.55.0) (2026-12-16)
 
 
