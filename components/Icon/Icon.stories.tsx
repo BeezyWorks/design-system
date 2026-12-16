@@ -35,6 +35,8 @@ const names: IconName[] = [
   'skip-back',
   'skip-forward',
   'headphones',
+  'turtle',
+  'rabbit',
 ]
 
 const meta = {

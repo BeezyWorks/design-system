@@ -62,6 +62,8 @@ import {
   PanelLeftOpen,
   PanelBottomClose,
   PanelBottomOpen,
+  Turtle,
+  Rabbit,
   LucideIcon,
 } from 'lucide-react-native'
 import {Rings, Shul, Tefillin} from './customIcons'
@@ -137,6 +139,8 @@ export type IconName =
   | 'panel-left-open'
   | 'panel-bottom-close'
   | 'panel-bottom-open'
+  | 'turtle'
+  | 'rabbit'
 
 const lucideIconForName: Record<IconName, LucideIcon> = {
   'calendar-today': Calendar,
@@ -211,6 +215,9 @@ const lucideIconForName: Record<IconName, LucideIcon> = {
   'panel-left-open': PanelLeftOpen,
   'panel-bottom-close': PanelBottomClose,
   'panel-bottom-open': PanelBottomOpen,
+  // Slow and fast, at either end of a speed control.
+  turtle: Turtle,
+  rabbit: Rabbit,
 }
 
 // Lucide draws line glyphs only; an "active" icon (a saved bookmark) is the
