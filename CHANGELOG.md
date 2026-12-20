@@ -1,3 +1,10 @@
+## [0.56.1](https://github.com/BeezyWorks/design-system/compare/v0.56.0...v0.56.1) (2026-12-20)
+
+
+### Bug Fixes
+
+* **icon:** draw tefillin as a bayis on its titura ([#87](https://github.com/BeezyWorks/design-system/issues/87)) ([c73e044](https://github.com/BeezyWorks/design-system/commit/c73e04473a9c708378e116db449fd75b4ff39821))
+
 # [0.56.0](https://github.com/BeezyWorks/design-system/compare/v0.55.0...v0.56.0) (2026-12-20)
 
 
