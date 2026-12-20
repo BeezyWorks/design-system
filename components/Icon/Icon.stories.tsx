@@ -37,6 +37,7 @@ const names: IconName[] = [
   'headphones',
   'turtle',
   'rabbit',
+  'auto-scroll',
 ]
 
 const meta = {

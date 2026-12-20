@@ -3,13 +3,28 @@ import {createLucideIcon} from 'lucide-react-native'
 // Glyphs Lucide doesn't ship, drawn on its 24px grid with its 2px round
 // stroke so they sit beside the stock icons unnoticed.
 
-/** A tefillin bayis with its shin, on the titura, the retzua running off. */
+/** A tefillin shel rosh from the side: the shin on the bayis, the head loop
+ * running back from the titura to the knot, the retzua hanging from it. */
 export const Tefillin = createLucideIcon('tefillin', [
-  ['rect', {x: '6', y: '2', width: '12', height: '12', rx: '1', key: 'bayis'}],
-  ['rect', {x: '3', y: '14', width: '18', height: '4', rx: '1', key: 'titura'}],
-  ['path', {d: 'M9 5v3a3 3 0 0 0 6 0V5', key: 'shin'}],
-  ['path', {d: 'M12 5v6', key: 'shin-middle'}],
-  ['path', {d: 'M21 16a3 3 0 0 1 0 6H5', key: 'retzua'}],
+  ['rect', {x: '2', y: '2', width: '11', height: '11', rx: '1', key: 'bayis'}],
+  ['path', {d: 'M5 5v2.5a2.5 2.5 0 0 0 5 0V5', key: 'shin'}],
+  ['path', {d: 'M7.5 5v5', key: 'shin-middle'}],
+  [
+    'path',
+    {
+      d: 'M1.5 13H15c4 0 6 1.5 6 3.5 0 2.5-4 4-9 4s-9-2.5-9-7.5',
+      key: 'titura-and-loop',
+    },
+  ],
+  ['path', {d: 'M21 16.5v6', key: 'retzua'}],
+])
+
+/** Lines of text running down by themselves: autoscroll. */
+export const AutoScroll = createLucideIcon('auto-scroll', [
+  ['path', {d: 'M4 4h16', key: 'line-a'}],
+  ['path', {d: 'M4 9h16', key: 'line-b'}],
+  ['path', {d: 'm7 13 5 4 5-4', key: 'chevron-a'}],
+  ['path', {d: 'm7 18 5 4 5-4', key: 'chevron-b'}],
 ])
 
 /** A shul: a gabled house with a Magen David filling its front. */
