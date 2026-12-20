@@ -66,7 +66,7 @@ import {
   Rabbit,
   LucideIcon,
 } from 'lucide-react-native'
-import {Rings, Shul, Tefillin} from './customIcons'
+import {AutoScroll, Rings, Shul, Tefillin} from './customIcons'
 import {SemanticColor} from '../../colors'
 import {useResolvedColor} from '../../theme'
 
@@ -141,6 +141,7 @@ export type IconName =
   | 'panel-bottom-open'
   | 'turtle'
   | 'rabbit'
+  | 'auto-scroll'
 
 const lucideIconForName: Record<IconName, LucideIcon> = {
   'calendar-today': Calendar,
@@ -218,6 +219,7 @@ const lucideIconForName: Record<IconName, LucideIcon> = {
   // Slow and fast, at either end of a speed control.
   turtle: Turtle,
   rabbit: Rabbit,
+  'auto-scroll': AutoScroll,
 }
 
 // Lucide draws line glyphs only; an "active" icon (a saved bookmark) is the
