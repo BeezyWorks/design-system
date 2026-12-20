@@ -1,3 +1,11 @@
+# [0.56.0](https://github.com/BeezyWorks/design-system/compare/v0.55.0...v0.56.0) (2026-12-20)
+
+
+### Features
+
+* **icon:** add an auto-scroll glyph and redraw tefillin as a shel rosh ([#86](https://github.com/BeezyWorks/design-system/issues/86)) ([5720a0a](https://github.com/BeezyWorks/design-system/commit/5720a0aff66575ac49e72564cd5a09b6d09c7d60))
+* **slider:** run right to left in an RtlScope or with rtl ([#85](https://github.com/BeezyWorks/design-system/issues/85)) ([b0b99dd](https://github.com/BeezyWorks/design-system/commit/b0b99ddd14a4f65c61899d6bd6ebdeaf21e954a8))
+
 # [0.56.0](https://github.com/BeezyWorks/design-system/compare/v0.55.0...v0.56.0) (2026-12-16)
 
 
