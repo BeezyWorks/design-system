@@ -3,20 +3,19 @@ import {createLucideIcon} from 'lucide-react-native'
 // Glyphs Lucide doesn't ship, drawn on its 24px grid with its 2px round
 // stroke so they sit beside the stock icons unnoticed.
 
-/** A tefillin shel rosh from the side: the shin on the bayis, the head loop
- * running back from the titura to the knot, the retzua hanging from it. */
+/** A tefillin shel rosh: the bayis, seen from the side with the shin, on its
+ * titura. No retzuos: they leave from the back, and crowd a glyph this small. */
 export const Tefillin = createLucideIcon('tefillin', [
-  ['rect', {x: '2', y: '2', width: '11', height: '11', rx: '1', key: 'bayis'}],
-  ['path', {d: 'M5 5v2.5a2.5 2.5 0 0 0 5 0V5', key: 'shin'}],
-  ['path', {d: 'M7.5 5v5', key: 'shin-middle'}],
+  ['rect', {x: '5', y: '2', width: '14', height: '14', rx: '1', key: 'bayis'}],
+  ['rect', {x: '2', y: '16', width: '20', height: '5', rx: '1', key: 'titura'}],
   [
     'path',
     {
-      d: 'M1.5 13H15c4 0 6 1.5 6 3.5 0 2.5-4 4-9 4s-9-2.5-9-7.5',
-      key: 'titura-and-loop',
+      d: 'M8.5 5.5v2.8c0 2.45 1.4 4.2 3.5 4.2s3.5-1.75 3.5-4.2V5.5',
+      key: 'shin',
     },
   ],
-  ['path', {d: 'M21 16.5v6', key: 'retzua'}],
+  ['path', {d: 'M12 5.5v7', key: 'shin-middle'}],
 ])
 
 /** Lines of text running down by themselves: autoscroll. */
