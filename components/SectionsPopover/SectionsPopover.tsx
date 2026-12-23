@@ -10,7 +10,7 @@ import {
 } from 'react-native'
 import {SemanticColor} from '../../colors'
 import {ColorResolver, useColorResolver} from '../../theme'
-import {layout, useIsWideLayout} from '../../layout'
+import {layout, useHardwareBack, useIsWideLayout} from '../../layout'
 import {useShadow} from '../../shadows'
 import {FontFamily} from '../../typography'
 
@@ -64,6 +64,7 @@ export const SectionsPopover: React.FunctionComponent<SectionsPopoverProps> = ({
   const {height: windowHeight, width: windowWidth} = useWindowDimensions()
   const scrollRef = useRef<ScrollView>(null)
   const styles = styleCreator(resolve, shadow)
+  useHardwareBack(visible, onDismiss)
 
   if (!visible) return null
 

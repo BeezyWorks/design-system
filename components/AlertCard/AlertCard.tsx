@@ -1,6 +1,7 @@
 import React from 'react'
 import {StyleSheet, Text, TouchableWithoutFeedback, View} from 'react-native'
 import {SemanticColor} from '../../colors'
+import {useHardwareBack} from '../../layout'
 import {useColorResolver, ColorResolver} from '../../theme'
 
 export interface AlertCardProps {
@@ -20,6 +21,7 @@ export const AlertCard: React.FunctionComponent<AlertCardProps> = ({
 }) => {
   const resolve = useColorResolver()
   const styles = styleCreator(resolve)
+  useHardwareBack(true, onDismissBackground)
   return (
     <View style={styles.wrapper}>
       <TouchableWithoutFeedback onPress={onDismissBackground}>

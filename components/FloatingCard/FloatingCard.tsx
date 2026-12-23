@@ -2,6 +2,7 @@ import React, {useEffect, useState} from 'react'
 import {Keyboard, Platform, Pressable, StyleSheet, View} from 'react-native'
 import {useSafeAreaInsets} from 'react-native-safe-area-context'
 import {SemanticColor} from '../../colors'
+import {useHardwareBack} from '../../layout'
 import {useShadow} from '../../shadows'
 import {useColorResolver} from '../../theme'
 import {useSheetHost} from '../BottomSheetModal/SheetHost'
@@ -44,6 +45,7 @@ export const FloatingCard: React.FunctionComponent<React.PropsWithChildren> = ({
   const resolve = useColorResolver()
   const shadow = useShadow('card')
   const {dismissed, dismiss, onClosed} = useSheetHost()
+  useHardwareBack(!dismissed, dismiss)
   const keyboard = useKeyboardHeight()
 
   // No close animation: once asked to close, it is gone.
