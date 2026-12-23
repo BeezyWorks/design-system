@@ -1,3 +1,10 @@
+## [0.56.2](https://github.com/BeezyWorks/design-system/compare/v0.56.1...v0.56.2) (2026-12-23)
+
+
+### Bug Fixes
+
+* **android:** close overlays on hardware back ([#88](https://github.com/BeezyWorks/design-system/issues/88)) ([efaab1b](https://github.com/BeezyWorks/design-system/commit/efaab1b3c5cdcb087538aa39ae77293efce8f3f3))
+
 ## [0.56.1](https://github.com/BeezyWorks/design-system/compare/v0.56.0...v0.56.1) (2026-12-20)
 
 
