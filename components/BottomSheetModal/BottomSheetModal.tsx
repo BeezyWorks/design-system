@@ -8,6 +8,7 @@ import {AnimatedScrim} from '../Scrim'
 import {BottomSheet} from '../BottomSheet'
 import {GlassIconButton} from '../GlassIconButton'
 import {SemanticColor} from '../../colors'
+import {useHardwareBack} from '../../layout'
 import {useColorResolver} from '../../theme'
 import {useHeaderFontFamily} from '../../typography'
 
@@ -27,6 +28,7 @@ export const BottomSheetModal = ({
   const {height: screenHeight} = useWindowDimensions()
   const contentHeight = useRef(0)
   const {onClosed, dismissed, dismiss} = useSheetHost()
+  useHardwareBack(!dismissed, dismiss)
   // `dismissed` as read at the moment the close animation actually
   // *finishes* — not as captured in the effect's closure below. Without
   // this, a `showModal()` call for a brand-new sheet that lands while a

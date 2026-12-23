@@ -9,7 +9,7 @@ import {
 } from 'react-native'
 import {SemanticColor} from '../../colors'
 import {useColorResolver, ColorResolver} from '../../theme'
-import {layout} from '../../layout'
+import {layout, useHardwareBack} from '../../layout'
 import {useShadow} from '../../shadows'
 
 export interface AnchoredPopoverProps {
@@ -45,6 +45,7 @@ export const AnchoredPopover: React.FunctionComponent<AnchoredPopoverProps> = ({
   const {height: windowHeight, width: windowWidth} = useWindowDimensions()
   const cardShadow = useShadow('card')
   const styles = styleCreator(resolve, cardShadow)
+  useHardwareBack(visible, onDismiss)
 
   if (!visible) return null
 
