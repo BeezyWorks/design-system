@@ -1,4 +1,5 @@
 import React, {useEffect, useRef, useState} from 'react'
+import {Keyboard} from 'react-native'
 import {SemanticColor} from '../../colors'
 import {Button} from '../Button'
 import {Card} from '../Card'
@@ -81,6 +82,8 @@ export const NoteBar: React.FunctionComponent<NoteBarProps> = ({
   const [editingOwn, setEditingOwn] = useState(false)
   const editing = editingProp ?? editingOwn
   const setEditing = (next: boolean) => {
+    // Android leaves the keyboard up when the focused field unmounts.
+    if (!next && editing) Keyboard.dismiss()
     if (editingProp === undefined) setEditingOwn(next)
     if (next !== editing) onEditingChange?.(next)
   }
