@@ -267,7 +267,10 @@ const styleCreator = (
       paddingHorizontal: 112,
     },
     titleCenteredText: {
-      flex: undefined,
+      // Undoes `title`'s `flex: 1` (an `undefined` wouldn't on web), which
+      // stretched the text down the bar and left it at the top.
+      flexGrow: 0,
+      flexBasis: 'auto',
       textAlign: 'center',
       marginLeft: 0,
     },

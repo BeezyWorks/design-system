@@ -14,6 +14,8 @@ export interface ScrollStackProps extends Pick<
   | 'onScroll'
   | 'scrollEventThrottle'
   | 'keyboardShouldPersistTaps'
+  /** Children (by index) that stay at the top once scrolled to. */
+  | 'stickyHeaderIndices'
 > {
   children?: React.ReactNode
   padding?: SpacingToken

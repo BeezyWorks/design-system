@@ -3,6 +3,7 @@ import {Platform, TextInput, TextInputProps} from 'react-native'
 import {useTypeStyle} from '../../typography'
 import {SemanticColor} from '../../colors'
 import {useColorResolver} from '../../theme'
+import {useRtl} from '../../layout'
 import {Stack} from '../Stack'
 import {Icon} from '../Icon'
 import {IconButton} from '../IconButton'
@@ -19,18 +20,17 @@ export interface SearchFieldProps extends Pick<
 
 /** A pill-shaped search input: a leading magnifier, the query, and a clear
  * button that appears once there is text. Controlled — filter your list from
- * `value`. */
+ * `value`. In an `RtlScope` it reads from the right: magnifier and text on the
+ * right, clear button on the left. */
 export const SearchField = React.forwardRef<TextInput, SearchFieldProps>(
-  (
-    {value, onChangeText, clearLabel = 'Clear search', ...inputProps},
-    ref,
-  ) => {
+  ({value, onChangeText, clearLabel = 'Clear search', ...inputProps}, ref) => {
     const type = useTypeStyle('body')
     const resolve = useColorResolver()
+    const rtl = useRtl()
     const [focused, setFocused] = useState(false)
     return (
       <Stack
-        direction="row"
+        direction={rtl ? 'rowReverse' : 'row'}
         align="center"
         gap="sm"
         radius="full"
@@ -54,7 +54,12 @@ export const SearchField = React.forwardRef<TextInput, SearchFieldProps>(
           autoCapitalize="none"
           autoCorrect={false}
           clearButtonMode="never"
-          style={[type, {flex: 1, paddingVertical: 10}, webNoOutline]}
+          style={[
+            type,
+            {flex: 1, paddingVertical: 10},
+            rtl && {textAlign: 'right', writingDirection: 'rtl'},
+            webNoOutline,
+          ]}
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}
           {...inputProps}

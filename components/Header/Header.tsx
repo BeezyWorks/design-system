@@ -1,16 +1,22 @@
 import React from 'react'
 import {Pressable, StyleSheet, View} from 'react-native'
+import {LinearGradient} from 'expo-linear-gradient'
 import {SemanticColor} from '../../colors'
 import {useColorResolver, ColorResolver} from '../../theme'
 import {layout} from '../../layout'
 import {Icon, IconName} from '../Icon'
-import {GlassBackButton} from '../GlassIconButton'
+import {GlassBackButton, GlassIconGroup} from '../GlassIconButton'
 import {Text} from '../Text'
 
 export interface HeaderAction {
   icon: IconName
   onPress: () => void
+  accessibilityLabel?: string
 }
+
+// The color at zero alpha, so the fade doesn't pass through gray on iOS.
+const clear = (color: string) =>
+  /^#[0-9a-f]{6}$/i.test(color) ? `${color}00` : 'transparent'
 
 const HAS_LATIN = /[A-Za-z]/
 
@@ -31,6 +37,13 @@ export interface HeaderProps {
   backLabel?: string
   /** Trailing icon buttons, in order. */
   actions?: HeaderAction[]
+  /** No bar: just the back button and the actions, in glass, floating over
+   * content that scrolls up beneath them and fades out at the very top. Lay
+   * it over the scroller, which leaves `layout.headerHeight` at its top. */
+  floating?: boolean
+  /** `floating` only: whether the fade is drawn. Turn it off while the content
+   * is at its top, so a title there isn't dimmed. Default `true`. */
+  fade?: boolean
   /** The roomier layout for wide windows (iPad, desktop): the title becomes
    * a button with a chevron, icons get padded hit areas. */
   wide?: boolean
@@ -81,22 +94,34 @@ export const Header = ({
   onBack,
   backLabel = 'Back',
   actions = [],
+  floating = false,
+  fade = true,
   wide = false,
   translateY = 0,
   children,
 }: HeaderProps) => {
   const resolve = useColorResolver()
   const styles = styleCreator(resolve)
+  const background = resolve(SemanticColor.SurfaceBackground)
 
   return (
     <View
       style={[
         styles.base,
         wide && styles.baseWide,
+        ...(floating ? [styles.floating] : []),
         {transform: [{translateY}]},
       ]}
+      pointerEvents={floating ? 'box-none' : undefined}
     >
-      {center ? (
+      {floating && fade ? (
+        <LinearGradient
+          pointerEvents="none"
+          colors={[background, clear(background)]}
+          style={StyleSheet.absoluteFill}
+        />
+      ) : null}
+      {floating && !title && !center ? null : center ? (
         <View style={styles.titleBox} pointerEvents="box-none">
           <View style={styles.centerSlot} pointerEvents="box-none">
             {center}
@@ -191,27 +216,38 @@ export const Header = ({
           />
         </View>
       )}
-      <View style={[styles.buttonBox, wide && styles.buttonBoxWide]}>
-        {actions.map(({icon, onPress}, index) =>
-          wide ? (
-            <WideIconButton
-              key={`${icon}-${index}`}
-              name={icon}
-              onPress={onPress}
-              color={SemanticColor.TextPrimary}
-              styles={styles}
-            />
-          ) : (
-            <Pressable
-              key={`${icon}-${index}`}
-              style={styles.icon}
-              onPress={onPress}
-            >
-              <Icon name={icon} color={SemanticColor.TextAccent} />
-            </Pressable>
-          ),
-        )}
-      </View>
+      {floating ? (
+        <View style={!wide && styles.backSlot}>
+          <GlassIconGroup
+            buttons={actions.map(({icon, ...action}) => ({
+              name: icon,
+              ...action,
+            }))}
+          />
+        </View>
+      ) : (
+        <View style={[styles.buttonBox, wide && styles.buttonBoxWide]}>
+          {actions.map(({icon, onPress}, index) =>
+            wide ? (
+              <WideIconButton
+                key={`${icon}-${index}`}
+                name={icon}
+                onPress={onPress}
+                color={SemanticColor.TextPrimary}
+                styles={styles}
+              />
+            ) : (
+              <Pressable
+                key={`${icon}-${index}`}
+                style={styles.icon}
+                onPress={onPress}
+              >
+                <Icon name={icon} color={SemanticColor.TextAccent} />
+              </Pressable>
+            ),
+          )}
+        </View>
+      )}
       {children}
     </View>
   )
@@ -245,6 +281,15 @@ const styleCreator = (resolve: ColorResolver) =>
       paddingHorizontal: 20,
       borderBottomWidth: StyleSheet.hairlineWidth,
       borderBottomColor: resolve(SemanticColor.BorderStrong),
+    },
+    floating: {
+      position: 'absolute',
+      top: 0,
+      left: 0,
+      right: 0,
+      backgroundColor: 'transparent',
+      borderBottomWidth: 0,
+      elevation: 0,
     },
     titleBox: {
       ...StyleSheet.absoluteFill,
