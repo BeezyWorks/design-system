@@ -1,3 +1,10 @@
+## [0.56.4](https://github.com/BeezyWorks/design-system/compare/v0.56.3...v0.56.4) (2026-12-24)
+
+
+### Bug Fixes
+
+* **photo-sheet-scroll:** take a tap while the keyboard is up ([#90](https://github.com/BeezyWorks/design-system/issues/90)) ([c251b67](https://github.com/BeezyWorks/design-system/commit/c251b6798a578a4410075ef95ee37d10f86e4481))
+
 ## [0.56.3](https://github.com/BeezyWorks/design-system/compare/v0.56.2...v0.56.3) (2026-12-24)
 
 
