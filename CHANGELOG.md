@@ -1,3 +1,10 @@
+## [0.56.3](https://github.com/BeezyWorks/design-system/compare/v0.56.2...v0.56.3) (2026-12-24)
+
+
+### Bug Fixes
+
+* **note-bar:** put the keyboard away when the editor closes ([#89](https://github.com/BeezyWorks/design-system/issues/89)) ([257241b](https://github.com/BeezyWorks/design-system/commit/257241bd7ebabcc26333b60d22f8dd0fe82eb4a9))
+
 ## [0.56.2](https://github.com/BeezyWorks/design-system/compare/v0.56.1...v0.56.2) (2026-12-23)
 
 
