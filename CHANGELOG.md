@@ -1,3 +1,10 @@
+# [0.57.0](https://github.com/BeezyWorks/design-system/compare/v0.56.5...v0.57.0) (2026-12-24)
+
+
+### Features
+
+* **hex-tabs:** add HexTabs and Glyph, a floating Header, and right-to-left search and progress ([#92](https://github.com/BeezyWorks/design-system/issues/92)) ([08aaa02](https://github.com/BeezyWorks/design-system/commit/08aaa02b10843e150344aad9c9491ece931c1892))
+
 ## [0.56.5](https://github.com/BeezyWorks/design-system/compare/v0.56.4...v0.56.5) (2026-12-24)
 
 
