@@ -1,3 +1,10 @@
+## [0.56.5](https://github.com/BeezyWorks/design-system/compare/v0.56.4...v0.56.5) (2026-12-24)
+
+
+### Bug Fixes
+
+* **android:** run the full-screen sheet's slide on the native driver ([#91](https://github.com/BeezyWorks/design-system/issues/91)) ([deddfaa](https://github.com/BeezyWorks/design-system/commit/deddfaa48af83eb755117a37794e58921b063655))
+
 ## [0.56.4](https://github.com/BeezyWorks/design-system/compare/v0.56.3...v0.56.4) (2026-12-24)
 
 
