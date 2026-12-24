@@ -1,5 +1,6 @@
 import React from 'react'
 import {Pressable, StyleSheet, View} from 'react-native'
+import {LinearGradient} from 'expo-linear-gradient'
 import {SemanticColor} from '../../colors'
 import {useColorResolver, ColorResolver} from '../../theme'
 import {layout} from '../../layout'
@@ -15,6 +16,10 @@ export interface HeaderAction {
   /** Accessibility label, used by the phone layout's icon buttons. */
   label?: string
 }
+
+// The color at zero alpha, so the fade doesn't pass through gray on iOS.
+const clear = (color: string) =>
+  /^#[0-9a-f]{6}$/i.test(color) ? `${color}00` : 'transparent'
 
 const HAS_LATIN = /[A-Za-z]/
 
@@ -38,6 +43,13 @@ export interface HeaderProps {
   backLabel?: string
   /** Trailing icon buttons, in order. */
   actions?: HeaderAction[]
+  /** No bar: just the back button and the actions, in glass, floating over
+   * content that scrolls up beneath them and fades out at the very top. Lay
+   * it over the scroller, which leaves `layout.headerHeight` at its top. */
+  floating?: boolean
+  /** `floating` only: whether the fade is drawn. Turn it off while the content
+   * is at its top, so a title there isn't dimmed. Default `true`. */
+  fade?: boolean
   /** Leads the phone layout's action pill, for a control that isn't a plain
    * icon button (the mizrach compass). */
   accessory?: React.ReactNode
@@ -92,6 +104,8 @@ export const Header = ({
   onBack,
   backLabel = 'Back',
   actions = [],
+  floating = false,
+  fade = true,
   accessory,
   wide = false,
   translateY = 0,
@@ -99,16 +113,26 @@ export const Header = ({
 }: HeaderProps) => {
   const resolve = useColorResolver()
   const styles = styleCreator(resolve)
+  const background = resolve(SemanticColor.SurfaceBackground)
 
   return (
     <View
       style={[
         styles.base,
         wide && styles.baseWide,
+        ...(floating ? [styles.floating] : []),
         {transform: [{translateY}]},
       ]}
+      pointerEvents={floating ? 'box-none' : undefined}
     >
-      {center ? (
+      {floating && fade ? (
+        <LinearGradient
+          pointerEvents="none"
+          colors={[background, clear(background)]}
+          style={StyleSheet.absoluteFill}
+        />
+      ) : null}
+      {floating && !title && !center ? null : center ? (
         <View style={styles.titleBox} pointerEvents="box-none">
           <View style={styles.centerSlot} pointerEvents="box-none">
             {center}
@@ -203,7 +227,7 @@ export const Header = ({
           />
         </View>
       )}
-      {wide ? (
+      {wide && !floating ? (
         <View style={[styles.buttonBox, styles.buttonBoxWide]}>
           {actions.map(({icon, onPress}, index) => (
             <WideIconButton
@@ -218,7 +242,7 @@ export const Header = ({
       ) : (
         (actions.length > 0 || !!accessory) && (
           // Glass, like the back button opposite.
-          <View style={styles.actionsSlot}>
+          <View style={!wide && styles.actionsSlot}>
             <GlassSurface
               direction="row"
               align="center"
@@ -274,6 +298,15 @@ const styleCreator = (resolve: ColorResolver) =>
       paddingHorizontal: 20,
       borderBottomWidth: StyleSheet.hairlineWidth,
       borderBottomColor: resolve(SemanticColor.BorderStrong),
+    },
+    floating: {
+      position: 'absolute',
+      top: 0,
+      left: 0,
+      right: 0,
+      backgroundColor: 'transparent',
+      borderBottomWidth: 0,
+      elevation: 0,
     },
     titleBox: {
       ...StyleSheet.absoluteFill,
