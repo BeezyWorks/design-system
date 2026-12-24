@@ -187,7 +187,10 @@ const WideLayout: React.FunctionComponent<LayoutProps & {rtl: boolean}> = ({
     >
       <Stack width={WIDE_HERO_WIDTH}>
         <PhotoBackground source={source} radius="xl">
-          <ScrollView showsVerticalScrollIndicator={false}>
+          <ScrollView
+            keyboardShouldPersistTaps="handled"
+            showsVerticalScrollIndicator={false}
+          >
             <Stack padding="lg" gap="md">
               {hero}
             </Stack>
@@ -197,7 +200,10 @@ const WideLayout: React.FunctionComponent<LayoutProps & {rtl: boolean}> = ({
         </PhotoBackground>
       </Stack>
       <Stack grow width={0}>
-        <ScrollView showsVerticalScrollIndicator={false}>
+        <ScrollView
+          keyboardShouldPersistTaps="handled"
+          showsVerticalScrollIndicator={false}
+        >
           <Stack
             width="100%"
             maxWidth={MAX_CONTENT_WIDTH}
@@ -257,6 +263,7 @@ const PhoneLayout: React.FunctionComponent<
   return (
     <View style={styles.fill}>
       <Animated.ScrollView
+        keyboardShouldPersistTaps="handled"
         showsVerticalScrollIndicator={false}
         onScroll={onScroll}
         scrollEventThrottle={16}
