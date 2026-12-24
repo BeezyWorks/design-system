@@ -1,32 +1,134 @@
-import React, {useRef, useEffect} from 'react'
-import {StyleSheet, Text, View, useWindowDimensions} from 'react-native'
+import React, {useRef, useEffect, useState} from 'react'
+import {
+  Animated,
+  Easing,
+  StyleSheet,
+  Text,
+  View,
+  useWindowDimensions,
+} from 'react-native'
 import {useSafeAreaInsets} from 'react-native-safe-area-context'
 import {useSpring, animated} from '@react-spring/native'
 import {useSheetHost} from './SheetHost'
 import {BottomSheetProps} from '../BottomSheet/bottomSheet.props'
 import {AnimatedScrim} from '../Scrim'
 import {BottomSheet} from '../BottomSheet'
-import {Icon} from '../Icon'
+import {GlassIconButton} from '../GlassIconButton'
 import {SemanticColor} from '../../colors'
+import {useHardwareBack} from '../../layout'
 import {useColorResolver} from '../../theme'
 import {useHeaderFontFamily} from '../../typography'
 
 const AnimatedBottomSheet = animated(BottomSheet)
 
-export const BottomSheetModal = ({
+// The full-screen surface runs on React Native's `Animated` with the native
+// driver, not react-spring: react-spring writes each frame from JS, and on a
+// low-end Android phone (Galaxy A16) the sheet stopped partway up, or never
+// appeared, and stayed there.
+//
+// No pan-to-dismiss here: a full-screen surface has no drag handle, and the
+// explicit X is the way out.
+const FullScreenSheet = ({
   title,
   titleNode,
   headerLeft,
   headerRight,
-  fullScreen,
   children,
 }: BottomSheetProps) => {
   const insets = useSafeAreaInsets()
   const resolve = useColorResolver()
   const titleFontFamily = useHeaderFontFamily()
   const {height: screenHeight} = useWindowDimensions()
+  const {onClosed, dismissed, dismiss} = useSheetHost()
+  useHardwareBack(!dismissed, dismiss)
+
+  const [translateY] = useState(() => new Animated.Value(screenHeight))
+
+  useEffect(() => {
+    const animation = Animated.timing(translateY, {
+      toValue: dismissed ? screenHeight : 0,
+      duration: dismissed ? 200 : 280,
+      easing: dismissed ? Easing.in(Easing.cubic) : Easing.out(Easing.cubic),
+      useNativeDriver: true,
+    })
+    // A sheet shown again mid-close stops this one first, so it ends
+    // unfinished and doesn't clear the new sheet.
+    animation.start(({finished}) => {
+      if (finished && dismissed) onClosed()
+    })
+    return () => animation.stop()
+  }, [dismissed, translateY, screenHeight, onClosed])
+
+  return (
+    <View style={styles.base}>
+      <Animated.View
+        style={[
+          styles.full,
+          {
+            backgroundColor: resolve(SemanticColor.SurfaceBackground),
+            paddingTop: insets.top,
+            paddingBottom: insets.bottom,
+            transform: [{translateY}],
+          },
+        ]}
+      >
+        <View style={styles.fullHeader}>
+          {/* Centered on the screen, not in what the sides leave over, so
+              a header with one action and one with two look the same. */}
+          <View style={styles.fullTitleLayer} pointerEvents="box-none">
+            {titleNode ?? (
+              <Text
+                numberOfLines={1}
+                style={[
+                  styles.fullTitle,
+                  {
+                    color: resolve(SemanticColor.TextPrimary),
+                    ...(titleFontFamily && {fontFamily: titleFontFamily}),
+                  },
+                ]}
+              >
+                {title}
+              </Text>
+            )}
+          </View>
+          <View style={styles.fullSide}>
+            <GlassIconButton
+              inline
+              name="close"
+              accessibilityLabel="Close"
+              onPress={dismiss}
+            />
+          </View>
+          {headerLeft}
+          <View style={styles.fullSpacer} />
+          <View style={[styles.fullSide, styles.fullSideEnd]}>
+            {headerRight}
+          </View>
+        </View>
+        <View style={styles.fullContent}>{children}</View>
+      </Animated.View>
+    </View>
+  )
+}
+
+export const BottomSheetModal = (props: BottomSheetProps) =>
+  props.fullScreen ? (
+    <FullScreenSheet {...props} />
+  ) : (
+    <PartialSheet {...props} />
+  )
+
+const PartialSheet = ({
+  title,
+  titleNode,
+  headerLeft,
+  headerRight,
+  children,
+}: BottomSheetProps) => {
+  const {height: screenHeight} = useWindowDimensions()
   const contentHeight = useRef(0)
   const {onClosed, dismissed, dismiss} = useSheetHost()
+  useHardwareBack(!dismissed, dismiss)
   // `dismissed` as read at the moment the close animation actually
   // *finishes* — not as captured in the effect's closure below. Without
   // this, a `showModal()` call for a brand-new sheet that lands while a
@@ -79,60 +181,6 @@ export const BottomSheetModal = ({
 
   const onLayoutHeight = (layoutHeight: number) => {
     contentHeight.current = layoutHeight
-  }
-
-  if (fullScreen) {
-    // No pan-to-dismiss here: a full-screen surface has no drag handle, and
-    // the explicit X is the way out.
-    return (
-      <View style={styles.base}>
-        <animated.View
-          style={[
-            styles.full,
-            {
-              backgroundColor: resolve(SemanticColor.SurfaceBackground),
-              paddingTop: insets.top,
-              paddingBottom: insets.bottom,
-              transform: [{translateY: animation.translateY}],
-            },
-          ]}
-        >
-          <View style={styles.fullHeader}>
-            {/* Centered on the screen, not in what the sides leave over, so
-                a header with one action and one with two look the same. */}
-            <View style={styles.fullTitleLayer} pointerEvents="box-none">
-              {titleNode ?? (
-                <Text
-                  numberOfLines={1}
-                  style={[
-                    styles.fullTitle,
-                    {
-                      color: resolve(SemanticColor.TextPrimary),
-                      ...(titleFontFamily && {fontFamily: titleFontFamily}),
-                    },
-                  ]}
-                >
-                  {title}
-                </Text>
-              )}
-            </View>
-            <View style={styles.fullSide}>
-              <Icon
-                name="close"
-                size={26}
-                color={SemanticColor.TextPrimary}
-                onPress={dismiss}
-              />
-            </View>
-            <View style={styles.fullSpacer} />
-            <View style={[styles.fullSide, styles.fullSideEnd]}>
-              {headerRight}
-            </View>
-          </View>
-          <View style={styles.fullContent}>{children}</View>
-        </animated.View>
-      </View>
-    )
   }
 
   return (

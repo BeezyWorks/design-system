@@ -189,6 +189,20 @@ describe.each(themes)('family components (%s theme)', (theme) => {
     )
   })
 
+  it('Slider right to left', () => {
+    expectSnapshot(
+      <Slider
+        value={19}
+        min={14}
+        max={28}
+        onValueChange={noop}
+        accessibilityLabel="Font size"
+        rtl
+      />,
+      theme,
+    )
+  })
+
   it('DetailOverlay as a sheet', () => {
     expectSnapshot(
       <DetailOverlay visible title="משנה א׳" titleRtl onClose={noop}>

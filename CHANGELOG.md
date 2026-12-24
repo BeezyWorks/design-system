@@ -1,3 +1,284 @@
+## [0.56.5](https://github.com/BeezyWorks/design-system/compare/v0.56.4...v0.56.5) (2026-12-24)
+
+
+### Bug Fixes
+
+* **android:** run the full-screen sheet's slide on the native driver ([#91](https://github.com/BeezyWorks/design-system/issues/91)) ([deddfaa](https://github.com/BeezyWorks/design-system/commit/deddfaa48af83eb755117a37794e58921b063655))
+
+## [0.56.4](https://github.com/BeezyWorks/design-system/compare/v0.56.3...v0.56.4) (2026-12-24)
+
+
+### Bug Fixes
+
+* **photo-sheet-scroll:** take a tap while the keyboard is up ([#90](https://github.com/BeezyWorks/design-system/issues/90)) ([c251b67](https://github.com/BeezyWorks/design-system/commit/c251b6798a578a4410075ef95ee37d10f86e4481))
+
+## [0.56.3](https://github.com/BeezyWorks/design-system/compare/v0.56.2...v0.56.3) (2026-12-24)
+
+
+### Bug Fixes
+
+* **note-bar:** put the keyboard away when the editor closes ([#89](https://github.com/BeezyWorks/design-system/issues/89)) ([257241b](https://github.com/BeezyWorks/design-system/commit/257241bd7ebabcc26333b60d22f8dd0fe82eb4a9))
+
+## [0.56.2](https://github.com/BeezyWorks/design-system/compare/v0.56.1...v0.56.2) (2026-12-23)
+
+
+### Bug Fixes
+
+* **android:** close overlays on hardware back ([#88](https://github.com/BeezyWorks/design-system/issues/88)) ([efaab1b](https://github.com/BeezyWorks/design-system/commit/efaab1b3c5cdcb087538aa39ae77293efce8f3f3))
+
+## [0.56.1](https://github.com/BeezyWorks/design-system/compare/v0.56.0...v0.56.1) (2026-12-20)
+
+
+### Bug Fixes
+
+* **icon:** draw tefillin as a bayis on its titura ([#87](https://github.com/BeezyWorks/design-system/issues/87)) ([c73e044](https://github.com/BeezyWorks/design-system/commit/c73e04473a9c708378e116db449fd75b4ff39821))
+
+# [0.56.0](https://github.com/BeezyWorks/design-system/compare/v0.55.0...v0.56.0) (2026-12-20)
+
+
+### Features
+
+* **icon:** add an auto-scroll glyph and redraw tefillin as a shel rosh ([#86](https://github.com/BeezyWorks/design-system/issues/86)) ([5720a0a](https://github.com/BeezyWorks/design-system/commit/5720a0aff66575ac49e72564cd5a09b6d09c7d60))
+* **slider:** run right to left in an RtlScope or with rtl ([#85](https://github.com/BeezyWorks/design-system/issues/85)) ([b0b99dd](https://github.com/BeezyWorks/design-system/commit/b0b99ddd14a4f65c61899d6bd6ebdeaf21e954a8))
+
+# [0.56.0](https://github.com/BeezyWorks/design-system/compare/v0.55.0...v0.56.0) (2026-12-16)
+
+
+### Features
+
+* **slider:** run right to left in an RtlScope or with rtl ([#85](https://github.com/BeezyWorks/design-system/issues/85)) ([b0b99dd](https://github.com/BeezyWorks/design-system/commit/b0b99ddd14a4f65c61899d6bd6ebdeaf21e954a8))
+
+# [0.55.0](https://github.com/BeezyWorks/design-system/compare/v0.54.1...v0.55.0) (2026-12-16)
+
+
+### Features
+
+* **icon:** add turtle and rabbit glyphs for slow and fast ([#84](https://github.com/BeezyWorks/design-system/issues/84)) ([6f08a12](https://github.com/BeezyWorks/design-system/commit/6f08a1245a0935e81a9018b0e4075c8133c4784a))
+
+## [0.54.1](https://github.com/BeezyWorks/design-system/compare/v0.54.0...v0.54.1) (2026-12-15)
+
+
+### Bug Fixes
+
+* **keyboard-avoider:** measure the keyboard overlap in the window so a sheet body is lifted fully ([7421065](https://github.com/BeezyWorks/design-system/commit/74210656c97ca59283c369eafade83307277ac0d))
+
+# [0.54.0](https://github.com/BeezyWorks/design-system/compare/v0.53.1...v0.54.0) (2026-12-15)
+
+
+### Features
+
+* **note-bar:** editing opened from outside, and no add row when adding is offered elsewhere ([#83](https://github.com/BeezyWorks/design-system/issues/83)) ([286914c](https://github.com/BeezyWorks/design-system/commit/286914c0b003c5ed0c152b794ec53e50e3979172))
+
+## [0.53.1](https://github.com/BeezyWorks/design-system/compare/v0.53.0...v0.53.1) (2026-12-15)
+
+
+### Bug Fixes
+
+* **chip-scroller:** fill the strip so a few chips sit at its start edge ([10d4f09](https://github.com/BeezyWorks/design-system/commit/10d4f09dde46aaab99e1615e9f97fa4a5007a8ff))
+
+# [0.53.0](https://github.com/BeezyWorks/design-system/compare/v0.52.0...v0.53.0) (2026-12-15)
+
+
+### Features
+
+* **icon:** note, maximize/minimize and panel open/close glyphs ([#82](https://github.com/BeezyWorks/design-system/issues/82)) ([f3143eb](https://github.com/BeezyWorks/design-system/commit/f3143eba3a61c89b0041faa4f0f303a76de2f649))
+
+# [0.52.0](https://github.com/BeezyWorks/design-system/compare/v0.51.0...v0.52.0) (2026-12-14)
+
+
+### Features
+
+* **floating-card:** add FloatingCard and Text faded, from the siddur ([#81](https://github.com/BeezyWorks/design-system/issues/81)) ([08a4d6d](https://github.com/BeezyWorks/design-system/commit/08a4d6d6a2528fa1d8b73a782b5689a00cf6b99a))
+
+# [0.51.0](https://github.com/BeezyWorks/design-system/compare/v0.50.0...v0.51.0) (2026-12-14)
+
+
+### Features
+
+* **font-swatch:** draw an option in ktav Rashi ([#80](https://github.com/BeezyWorks/design-system/issues/80)) ([fffaabc](https://github.com/BeezyWorks/design-system/commit/fffaabc8b8da76d63e760af4089c444872762a88))
+
+# [0.50.0](https://github.com/BeezyWorks/design-system/compare/v0.49.0...v0.50.0) (2026-12-14)
+
+
+### Features
+
+* **icon:** add sunrise, cooking-pot, rings, scale and book-text ([#79](https://github.com/BeezyWorks/design-system/issues/79)) ([c56c33f](https://github.com/BeezyWorks/design-system/commit/c56c33f236901e060c8ccd5f3c0ad511983c4b15))
+
+# [0.49.0](https://github.com/BeezyWorks/design-system/compare/v0.48.0...v0.49.0) (2026-12-14)
+
+
+### Features
+
+* **overflow-menu:** add a ⋯ button that drops a menu from itself ([03af017](https://github.com/BeezyWorks/design-system/commit/03af017482a5ae71947168c5ab1153d3b75b6d27))
+
+# [0.48.0](https://github.com/BeezyWorks/design-system/compare/v0.47.3...v0.48.0) (2026-12-14)
+
+
+### Features
+
+* **bottom-sheet:** show headerLeft beside the close button on full-screen sheets ([0d01d51](https://github.com/BeezyWorks/design-system/commit/0d01d519c0fedc3d08302a9f6e0204f6625256ae))
+
+## [0.47.3](https://github.com/BeezyWorks/design-system/compare/v0.47.2...v0.47.3) (2026-12-10)
+
+
+### Bug Fixes
+
+* **bottom-sheet:** stop the header swipe from swallowing Cancel/Save taps ([d06ee88](https://github.com/BeezyWorks/design-system/commit/d06ee887aaed0a530f5bd66a1574f76cda1dbadc))
+
+## [0.47.2](https://github.com/BeezyWorks/design-system/compare/v0.47.1...v0.47.2) (2026-12-03)
+
+
+### Bug Fixes
+
+* **segmented-control:** scroll sideways instead of wrapping ([3bf42db](https://github.com/BeezyWorks/design-system/commit/3bf42dba0a859dd8aae294523a9a339ab4140c54))
+
+## [0.47.1](https://github.com/BeezyWorks/design-system/compare/v0.47.0...v0.47.1) (2026-11-30)
+
+
+### Bug Fixes
+
+* **fonts:** draw te'amim in the bold frank face ([0667341](https://github.com/BeezyWorks/design-system/commit/06673412f71b3da3ae5d51c386159080a9642908))
+
+# [0.47.0](https://github.com/BeezyWorks/design-system/compare/v0.46.0...v0.47.0) (2026-11-30)
+
+
+### Features
+
+* **typography:** add Shofar typeface ([318231b](https://github.com/BeezyWorks/design-system/commit/318231ba4c1e9ab8d1c540bbfa5cfc45bfbf07be))
+
+# [0.46.0](https://github.com/BeezyWorks/design-system/compare/v0.45.1...v0.46.0) (2026-11-29)
+
+
+### Features
+
+* **note-bar:** onDraftChange, to keep a note typed without Done ([8be77be](https://github.com/BeezyWorks/design-system/commit/8be77be66c051754cc36b70dd6ea5b99f739e3f6))
+
+## [0.45.1](https://github.com/BeezyWorks/design-system/compare/v0.45.0...v0.45.1) (2026-11-24)
+
+
+### Bug Fixes
+
+* **glass:** glass behind the icon button, so it takes the tap ([4af4431](https://github.com/BeezyWorks/design-system/commit/4af44312abc742d38480c90fe52edd22d038ce66))
+
+# [0.45.0](https://github.com/BeezyWorks/design-system/compare/v0.44.0...v0.45.0) (2026-11-24)
+
+
+### Bug Fixes
+
+* **fonts:** nikud sit under their letters in Mekorot Vilna ([05361dd](https://github.com/BeezyWorks/design-system/commit/05361dd56b0298c006866be2fdb297f7cba31320))
+
+
+### Features
+
+* **icon:** add a shrink glyph for fit-to-page ([9f8469e](https://github.com/BeezyWorks/design-system/commit/9f8469e9104a2d5d3c9cdc759b7949d1bb7a7f0d))
+
+# [0.44.0](https://github.com/BeezyWorks/design-system/compare/v0.43.0...v0.44.0) (2026-11-23)
+
+
+### Features
+
+* **sheet:** glass close button on full-screen sheets ([3d7d6ab](https://github.com/BeezyWorks/design-system/commit/3d7d6ab5da1ecacec2690d49ed58ef20e20de1a9))
+
+# [0.43.0](https://github.com/BeezyWorks/design-system/compare/v0.42.0...v0.43.0) (2026-11-23)
+
+
+### Features
+
+* **header:** glass action pill with an accessory slot on phones ([f454c39](https://github.com/BeezyWorks/design-system/commit/f454c3961df033980e2068e8a3f1a5a0e6cae7f0))
+
+# [0.42.0](https://github.com/BeezyWorks/design-system/compare/v0.41.0...v0.42.0) (2026-11-22)
+
+
+### Features
+
+* **docked-bar:** report layout so content can clear the bar ([5ce42f7](https://github.com/BeezyWorks/design-system/commit/5ce42f7cd6ed6d5c1ba88e5ed1135076a361c4f2))
+
+# [0.41.0](https://github.com/BeezyWorks/design-system/compare/v0.40.0...v0.41.0) (2026-11-22)
+
+
+### Features
+
+* **border:** add dashed borderStyle to Stack, Card and Button ([8bc2b82](https://github.com/BeezyWorks/design-system/commit/8bc2b829cefff0a209aa0de4a45e32f911b92f21))
+* **glass-surface:** add intensity and opacity props ([e431e26](https://github.com/BeezyWorks/design-system/commit/e431e26b1b25fe869918deacceb40d8bec9e60aa))
+* **icon:** add play, pause, skip and headphones icons ([f91c981](https://github.com/BeezyWorks/design-system/commit/f91c9810533be4eac8b03acf7d08523f18bf8f6e))
+* **media:** add Artwork, TransportButton and DockedBar ([d7ee3b2](https://github.com/BeezyWorks/design-system/commit/d7ee3b2528e34b4d5616096fe76f2d0952733bc3))
+* **note-bar:** add NoteBar component ([5567580](https://github.com/BeezyWorks/design-system/commit/55675803335fcc91ecebe2b072fb367474f82263))
+* **photo-sheet-scroll:** add corner accessory slot ([2721f38](https://github.com/BeezyWorks/design-system/commit/2721f38fc8f1e3786de7f750d5b4c40daf3ab1d2))
+* **search-field:** add tappable onPress variant ([eebce70](https://github.com/BeezyWorks/design-system/commit/eebce708435f0fe531bc0d6f6f244ce336951274))
+* **toast:** add Toast component ([76dabda](https://github.com/BeezyWorks/design-system/commit/76dabdaf83fb65bffcd4c33cdf908e20c116c623))
+* **zoom-stepper:** add ZoomStepper component ([bba37be](https://github.com/BeezyWorks/design-system/commit/bba37be8b93a9a542300c31a96f29dd4d98fc3e2))
+
+# [0.40.0](https://github.com/BeezyWorks/design-system/compare/v0.39.0...v0.40.0) (2026-11-18)
+
+
+### Features
+
+* **screen:** add a full width that leaves content uncapped ([2b28577](https://github.com/BeezyWorks/design-system/commit/2b28577a7d83cb98a0b80dfce690dfb12dce6b16))
+
+# [0.39.0](https://github.com/BeezyWorks/design-system/compare/v0.38.2...v0.39.0) (2026-11-18)
+
+
+### Features
+
+* **avatar:** add photo framing ([9c839f4](https://github.com/BeezyWorks/design-system/commit/9c839f424f527cf912f758130b8c2e2934c303b1))
+
+## [0.38.2](https://github.com/BeezyWorks/design-system/compare/v0.38.1...v0.38.2) (2026-11-18)
+
+
+### Bug Fixes
+
+* **settings-card:** make the card title a quiet label ([c2cb7ba](https://github.com/BeezyWorks/design-system/commit/c2cb7baa504731402119231504a5260bbd105144))
+
+## [0.38.1](https://github.com/BeezyWorks/design-system/compare/v0.38.0...v0.38.1) (2026-11-18)
+
+
+### Bug Fixes
+
+* **text:** drop the token's fontWeight on iOS when it names its own face ([28bb832](https://github.com/BeezyWorks/design-system/commit/28bb832282ad254ae43880e693b5224a0ce6651e))
+
+# [0.38.0](https://github.com/BeezyWorks/design-system/compare/v0.37.4...v0.38.0) (2026-11-18)
+
+
+### Bug Fixes
+
+* **bottom-sheet:** center the full-screen title regardless of header actions ([adc1d1d](https://github.com/BeezyWorks/design-system/commit/adc1d1d7307036996223ee8c300af969f2bcf3e8))
+* **bottom-sheet:** spread absoluteFill, which this react-native types ([947c032](https://github.com/BeezyWorks/design-system/commit/947c032bec346f638095801ad64ceb165b575a41))
+* **sortable-list:** activate pan immediately so a parent scroll view can't steal the drag ([b45deaf](https://github.com/BeezyWorks/design-system/commit/b45deafecf71ec5bf57505d134e64cbe776c8f06))
+
+
+### Features
+
+* **sections-popover:** the siddur's section picker, rising from a pager pill ([4ad86e4](https://github.com/BeezyWorks/design-system/commit/4ad86e409d40702fc49c1652dabac5e9b2cb2052))
+
+## [0.37.4](https://github.com/BeezyWorks/design-system/compare/v0.37.3...v0.37.4) (2026-11-15)
+
+
+### Bug Fixes
+
+* **header:** chevron points up while the title picker is open ([eeecf6a](https://github.com/BeezyWorks/design-system/commit/eeecf6aebf19ae2c34229ef49aa41ce0e621216c))
+
+## [0.37.3](https://github.com/BeezyWorks/design-system/compare/v0.37.2...v0.37.3) (2026-11-10)
+
+
+### Bug Fixes
+
+* **text:** keep a token's own font face on Android ([093dbf9](https://github.com/BeezyWorks/design-system/commit/093dbf9c10e9e968cc855191a9dc27982c6c83ea))
+* **text:** update the Android snapshot for the token weight fix ([2a26be4](https://github.com/BeezyWorks/design-system/commit/2a26be48d113dd20736fdb4c27c53d7be8d10984))
+
+## [0.37.2](https://github.com/BeezyWorks/design-system/compare/v0.37.1...v0.37.2) (2026-11-10)
+
+
+### Bug Fixes
+
+* **typography:** a consistent Hebrew bold for Cardo ([6d806ef](https://github.com/BeezyWorks/design-system/commit/6d806ef5a0528e05988721532ea6fce2cf0063ed))
+
+## [0.37.1](https://github.com/BeezyWorks/design-system/compare/v0.37.0...v0.37.1) (2026-11-10)
+
+
+### Bug Fixes
+
+* **typography:** a real bold cut for every Hebrew face ([771bff7](https://github.com/BeezyWorks/design-system/commit/771bff7f334f64e569ec2dc8d79fdd9df3b14feb))
+
 # [0.37.0](https://github.com/BeezyWorks/design-system/compare/v0.36.0...v0.37.0) (2026-11-09)
 
 

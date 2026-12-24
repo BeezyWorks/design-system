@@ -17,7 +17,13 @@ interface FontSwatchBaseProps {
 
 export type FontSwatchProps = FontSwatchBaseProps &
   (
-    | {script: 'hebrew'; typeface: Typeface}
+    | {
+        script: 'hebrew'
+        typeface: Typeface
+        /** Draws the sample in ktav Rashi (as `Text`'s `rashiScript`), for
+         * an option that picks the script rather than a display face. */
+        rashiScript?: boolean
+      }
     | {script: 'latin'; typeface: LatinTypeface}
   )
 
@@ -59,7 +65,11 @@ export const FontSwatch: React.FunctionComponent<FontSwatchProps> = (props) => {
             justify="center"
           >
             {props.script === 'hebrew' ? (
-              <Text variant="titleLarge" typeface={props.typeface}>
+              <Text
+                variant="titleLarge"
+                typeface={props.typeface}
+                rashiScript={props.rashiScript}
+              >
                 {sample}
               </Text>
             ) : (

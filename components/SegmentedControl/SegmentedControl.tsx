@@ -5,6 +5,7 @@ import {
   LayoutChangeEvent,
   Platform,
   Pressable,
+  ScrollView,
   StyleSheet,
   Text as RNText,
   TextStyle,
@@ -79,7 +80,8 @@ const useReduceMotion = () => {
  * Use 2-4 options (5 at most) with short labels; segments are equal width and
  * the control is sized to fit the longest label, which shrinks
  * (down to 0.8x) when space runs short. When the labels can't share the
- * parent's width even so, the options wrap onto more lines of the track.
+ * parent's width even so, the track scrolls sideways, starting at the
+ * selected option.
  *
  * In an `RtlScope` the first option sits on the right.
  */
@@ -117,10 +119,9 @@ export const SegmentedControl = <T extends string>({
   const [wrapperWidth, setWrapperWidth] = useState(0)
   const count = options.length
   // Equal segments each need the longest label's width. When the room left
-  // by the parent is less than that, the options wrap onto more lines of the
-  // track instead, rather than running off it.
+  // by the parent is less than that, the track keeps its size and scrolls.
   const needed = labelWidth > 0 ? count * (labelWidth + 16) + padding * 2 : 0
-  const wrapped = wrapperWidth > 0 && needed > wrapperWidth + 2
+  const scrolls = wrapperWidth > 0 && needed > wrapperWidth + 2
   const index = Math.max(
     0,
     options.findIndex((o) => o.key === value),
@@ -137,6 +138,18 @@ export const SegmentedControl = <T extends string>({
     api.start({x, immediate: !placed.current || reduceMotion})
     placed.current = true
   }, [index, segmentWidth, isRTL, reduceMotion, api])
+
+  // The selected option is brought into view when the track starts to scroll
+  // and when the selection changes.
+  const scroller = useRef<ScrollView>(null)
+  useEffect(() => {
+    if (!scrolls || segmentWidth <= 0) return
+    const middle = padding + (index + 0.5) * segmentWidth
+    scroller.current?.scrollTo({
+      x: Math.max(0, middle - wrapperWidth / 2),
+      animated: false,
+    })
+  }, [scrolls, index, segmentWidth, wrapperWidth, padding])
 
   const onTrackLayout = (e: LayoutChangeEvent) =>
     setTrackWidth(e.nativeEvent.layout.width)
@@ -162,15 +175,22 @@ export const SegmentedControl = <T extends string>({
       accessibilityLabel={accessibilityLabel}
       onLayout={(e) => setWrapperWidth(e.nativeEvent.layout.width)}
     >
-      <View
-        style={[
-          styles.track,
-          wrapped && styles.trackWrapped,
-          {padding, borderRadius: trackRadius, backgroundColor: trackColor},
-        ]}
-        onLayout={onTrackLayout}
+      <ScrollView
+        ref={scroller}
+        horizontal
+        scrollEnabled={scrolls}
+        showsHorizontalScrollIndicator={false}
+        keyboardShouldPersistTaps="handled"
+        style={styles.scroller}
+        contentContainerStyle={styles.scrollContent}
       >
-        {wrapped ? null : (
+        <View
+          style={[
+            styles.track,
+            {padding, borderRadius: trackRadius, backgroundColor: trackColor},
+          ]}
+          onLayout={onTrackLayout}
+        >
           <animated.View
             pointerEvents="none"
             style={[
@@ -198,60 +218,50 @@ export const SegmentedControl = <T extends string>({
               ]}
             />
           </animated.View>
-        )}
-        {options.map((option) => {
-          const selected = option.key === value
-          return (
-            <Pressable
-              key={option.key}
-              accessibilityRole="radio"
-              accessibilityState={{selected}}
-              accessibilityLabel={option.label}
-              hitSlop={HIT_SLOP}
-              onPress={() => {
-                if (option.key !== value) onChange(option.key)
-              }}
-              style={[
-                styles.segment,
-                {minHeight: segmentHeight, borderRadius: thumbRadius},
-                wrapped
-                  ? [
-                      styles.segmentWrapped,
-                      selected && [
-                        thumbShadow,
-                        {backgroundColor: thumbColor},
-                        isAndroid && {
-                          borderWidth: StyleSheet.hairlineWidth * 2,
-                          borderColor: thumbBorderColor,
-                        },
-                      ],
-                    ]
-                  : labelWidth > 0 && {minWidth: labelWidth + 16},
-              ]}
-            >
-              {({pressed}) => (
-                <RNText
-                  numberOfLines={wrapped ? undefined : 1}
-                  adjustsFontSizeToFit={!wrapped}
-                  minimumFontScale={0.8}
-                  maxFontSizeMultiplier={1.6}
-                  style={[
-                    styles.label,
-                    labelStyle(selected),
-                    {
-                      color:
-                        isAndroid && selected ? selectedLabelColor : labelColor,
-                      opacity: pressed ? PRESSED_OPACITY : 1,
-                    },
-                  ]}
-                >
-                  {option.label}
-                </RNText>
-              )}
-            </Pressable>
-          )
-        })}
-      </View>
+          {options.map((option) => {
+            const selected = option.key === value
+            return (
+              <Pressable
+                key={option.key}
+                accessibilityRole="radio"
+                accessibilityState={{selected}}
+                accessibilityLabel={option.label}
+                hitSlop={HIT_SLOP}
+                onPress={() => {
+                  if (option.key !== value) onChange(option.key)
+                }}
+                style={[
+                  styles.segment,
+                  {minHeight: segmentHeight, borderRadius: thumbRadius},
+                  labelWidth > 0 && {minWidth: labelWidth + 16},
+                ]}
+              >
+                {({pressed}) => (
+                  <RNText
+                    numberOfLines={1}
+                    adjustsFontSizeToFit={!scrolls}
+                    minimumFontScale={0.8}
+                    maxFontSizeMultiplier={1.6}
+                    style={[
+                      styles.label,
+                      labelStyle(selected),
+                      {
+                        color:
+                          isAndroid && selected
+                            ? selectedLabelColor
+                            : labelColor,
+                        opacity: pressed ? PRESSED_OPACITY : 1,
+                      },
+                    ]}
+                  >
+                    {option.label}
+                  </RNText>
+                )}
+              </Pressable>
+            )
+          })}
+        </View>
+      </ScrollView>
       <View
         style={styles.measureClip}
         pointerEvents="none"
@@ -300,9 +310,11 @@ const styles = StyleSheet.create({
   },
   wrapperRtl: Platform.OS === 'web' ? {alignSelf: 'flex-end'} : {},
   wrapperFull: {alignSelf: 'stretch'},
-  track: {flexDirection: 'row'},
-  // Options that don't fit on a line go on the next, each line shared out.
-  trackWrapped: {flexWrap: 'wrap', gap: 2},
+  // The track fills the control when its options fit and runs past it,
+  // scrolling, when they don't.
+  scroller: {flexGrow: 0},
+  scrollContent: {flexGrow: 1},
+  track: {flexDirection: 'row', flexGrow: 1},
   thumb: {position: 'absolute'},
   thumbFill: {flex: 1},
   // flex: 1 (basis 0) shares the row evenly; the minWidth (set from the
@@ -312,13 +324,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     paddingHorizontal: 8,
-  },
-  // Grows to share its line; never wider than the track.
-  segmentWrapped: {
-    flexGrow: 1,
-    flexShrink: 1,
-    flexBasis: 'auto',
-    maxWidth: '100%',
   },
   label: {textAlign: 'center'},
   // Zero-size clip so the wide measuring row never affects layout/scroll.

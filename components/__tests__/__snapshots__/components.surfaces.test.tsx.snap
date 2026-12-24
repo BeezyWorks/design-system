@@ -880,9 +880,7 @@ exports[`surfaces (dark theme) BottomSheetModal (web) 1`] = `
 `;
 
 exports[`surfaces (dark theme) GlassIconButton (solid fallback) 1`] = `
-<ViewManagerAdapter_ExpoGlassEffect
-  glassEffectStyle="regular"
-  isInteractive={true}
+<View
   style={
     {
       "borderRadius": 20,
@@ -892,6 +890,19 @@ exports[`surfaces (dark theme) GlassIconButton (solid fallback) 1`] = `
     }
   }
 >
+  <ViewManagerAdapter_ExpoGlassEffect
+    glassEffectStyle="regular"
+    pointerEvents="none"
+    style={
+      {
+        "bottom": 0,
+        "left": 0,
+        "position": "absolute",
+        "right": 0,
+        "top": 0,
+      }
+    }
+  />
   <View
     accessibilityLabel="add"
     accessibilityRole="button"
@@ -1039,7 +1050,7 @@ exports[`surfaces (dark theme) GlassIconButton (solid fallback) 1`] = `
       </RNSVGGroup>
     </RNSVGSvgView>
   </View>
-</ViewManagerAdapter_ExpoGlassEffect>
+</View>
 `;
 
 exports[`surfaces (dark theme) IconButton at rest and pressed 1`] = `
@@ -2039,9 +2050,7 @@ exports[`surfaces (light theme) BottomSheetModal (web) 1`] = `
 `;
 
 exports[`surfaces (light theme) GlassIconButton (solid fallback) 1`] = `
-<ViewManagerAdapter_ExpoGlassEffect
-  glassEffectStyle="regular"
-  isInteractive={true}
+<View
   style={
     {
       "borderRadius": 20,
@@ -2051,6 +2060,19 @@ exports[`surfaces (light theme) GlassIconButton (solid fallback) 1`] = `
     }
   }
 >
+  <ViewManagerAdapter_ExpoGlassEffect
+    glassEffectStyle="regular"
+    pointerEvents="none"
+    style={
+      {
+        "bottom": 0,
+        "left": 0,
+        "position": "absolute",
+        "right": 0,
+        "top": 0,
+      }
+    }
+  />
   <View
     accessibilityLabel="add"
     accessibilityRole="button"
@@ -2198,7 +2220,7 @@ exports[`surfaces (light theme) GlassIconButton (solid fallback) 1`] = `
       </RNSVGGroup>
     </RNSVGSvgView>
   </View>
-</ViewManagerAdapter_ExpoGlassEffect>
+</View>
 `;
 
 exports[`surfaces (light theme) IconButton at rest and pressed 1`] = `

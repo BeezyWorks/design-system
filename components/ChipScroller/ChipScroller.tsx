@@ -80,11 +80,13 @@ export const ChipScroller: React.FunctionComponent<ChipScrollerProps> = ({
         ref={scroller}
         horizontal
         showsHorizontalScrollIndicator={false}
+        contentContainerStyle={styles.content}
         scrollEventThrottle={16}
         onScroll={onScroll}
         onContentSizeChange={onContentSizeChange}
       >
         <Stack
+          grow
           direction={rtl ? 'rowReverse' : 'row'}
           gap={gap}
           paddingHorizontal={padding}
@@ -117,6 +119,8 @@ export const ChipScroller: React.FunctionComponent<ChipScrollerProps> = ({
 }
 
 const styles = StyleSheet.create({
+  // Fill the strip, so a few chips sit at its start edge (right when rtl).
+  content: {flexGrow: 1},
   fade: {position: 'absolute', top: 0, bottom: 0, width: FADE_WIDTH},
   left: {left: 0},
   right: {right: 0},

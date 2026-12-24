@@ -275,6 +275,11 @@ exports[`family component behavior ChipScroller 1`] = `
   onLayout={[Function]}
 >
   <RCTScrollView
+    contentContainerStyle={
+      {
+        "flexGrow": 1,
+      }
+    }
     horizontal={true}
     onContentSizeChange={[Function]}
     onScroll={[Function]}
@@ -294,7 +299,7 @@ exports[`family component behavior ChipScroller 1`] = `
               "borderWidth": undefined,
               "bottom": undefined,
               "flexDirection": "row-reverse",
-              "flexGrow": undefined,
+              "flexGrow": 1,
               "flexWrap": undefined,
               "gap": 4,
               "height": undefined,
@@ -748,9 +753,7 @@ exports[`family component behavior Header with a center slot 1`] = `
       }
     }
   >
-    <ViewManagerAdapter_ExpoGlassEffect
-      glassEffectStyle="regular"
-      isInteractive={true}
+    <View
       style={
         {
           "borderRadius": 20,
@@ -760,6 +763,19 @@ exports[`family component behavior Header with a center slot 1`] = `
         }
       }
     >
+      <ViewManagerAdapter_ExpoGlassEffect
+        glassEffectStyle="regular"
+        pointerEvents="none"
+        style={
+          {
+            "bottom": 0,
+            "left": 0,
+            "position": "absolute",
+            "right": 0,
+            "top": 0,
+          }
+        }
+      />
       <View
         accessibilityLabel="Back"
         accessibilityRole="button"
@@ -885,18 +901,8 @@ exports[`family component behavior Header with a center slot 1`] = `
           </RNSVGGroup>
         </RNSVGSvgView>
       </View>
-    </ViewManagerAdapter_ExpoGlassEffect>
+    </View>
   </View>
-  <View
-    style={
-      [
-        {
-          "flexDirection": "row",
-        },
-        false,
-      ]
-    }
-  />
 </View>
 `;
 
@@ -2236,6 +2242,7 @@ exports[`family component behavior PagerPill, glass and plain, in RTL 1`] = `
                       },
                       {
                         "color": "#2A2521",
+                        "fontWeight": "normal",
                         "textAlign": "right",
                         "writingDirection": "rtl",
                       },
@@ -2711,6 +2718,7 @@ exports[`family component behavior PagerPill, glass and plain, in RTL 1`] = `
                 },
                 {
                   "color": "#2A2521",
+                  "fontWeight": "normal",
                   "textAlign": "right",
                   "writingDirection": "rtl",
                 },
@@ -3074,6 +3082,7 @@ exports[`family component behavior SortableList reorders through its move action
               },
               {
                 "color": "#2A2521",
+                "fontWeight": "normal",
                 "textAlign": "right",
                 "writingDirection": "rtl",
               },
@@ -3516,6 +3525,7 @@ exports[`family component behavior SortableList reorders through its move action
               },
               {
                 "color": "#2A2521",
+                "fontWeight": "normal",
                 "textAlign": "right",
                 "writingDirection": "rtl",
               },
@@ -4763,6 +4773,7 @@ exports[`family components (dark theme) FontSwatch previews each typeface 1`] = 
               null,
               {
                 "fontFamily": "FrankRuhlLibre_400Regular",
+                "fontWeight": "normal",
               },
               null,
             ]
@@ -4920,6 +4931,7 @@ exports[`family components (dark theme) FontSwatch previews each typeface 1`] = 
               null,
               {
                 "fontFamily": "Inter_400Regular",
+                "fontWeight": "normal",
               },
               null,
             ]
@@ -5254,6 +5266,75 @@ exports[`family components (dark theme) Slider 1`] = `
     <View
       style={
         {
+          "backgroundColor": "#6DA8F5",
+          "height": "100%",
+          "width": "35.714285714285715%",
+        }
+      }
+    />
+  </View>
+  <View
+    pointerEvents="none"
+    style={
+      [
+        {
+          "backgroundColor": "#6DA8F5",
+          "borderRadius": 11,
+          "height": 22,
+          "left": 0,
+          "position": "absolute",
+          "width": 22,
+        },
+        {
+          "elevation": 6,
+          "shadowColor": "#000000",
+          "shadowOffset": {
+            "height": 2,
+            "width": 0,
+          },
+          "shadowOpacity": 0.25,
+          "shadowRadius": 3.84,
+        },
+      ]
+    }
+  />
+</View>
+`;
+
+exports[`family components (dark theme) Slider right to left 1`] = `
+<View
+  accessibilityLabel="Font size"
+  accessibilityRole="adjustable"
+  accessibilityValue={
+    {
+      "max": 28,
+      "min": 14,
+      "now": 19,
+    }
+  }
+  collapsable={false}
+  onLayout={[Function]}
+  style={
+    {
+      "height": 22,
+      "justifyContent": "center",
+    }
+  }
+>
+  <View
+    style={
+      {
+        "backgroundColor": "#4A443B",
+        "borderRadius": 2,
+        "height": 4,
+        "overflow": "hidden",
+      }
+    }
+  >
+    <View
+      style={
+        {
+          "alignSelf": "flex-end",
           "backgroundColor": "#6DA8F5",
           "height": "100%",
           "width": "35.714285714285715%",
@@ -8232,6 +8313,7 @@ exports[`family components (dark theme) new props on existing components 1`] = `
                   },
                   {
                     "color": "#F0ECE4",
+                    "fontWeight": "normal",
                     "textAlign": "right",
                     "writingDirection": "rtl",
                   },
@@ -8549,6 +8631,7 @@ exports[`family components (dark theme) new props on existing components 1`] = `
             },
             {
               "color": "#F0ECE4",
+              "fontWeight": "normal",
               "textAlign": "right",
               "writingDirection": "rtl",
             },
@@ -8638,11 +8721,13 @@ exports[`family components (dark theme) new props on existing components 1`] = `
         {
           "color": "#F0ECE4",
           "fontStyle": "italic",
+          "fontWeight": "normal",
         },
         null,
         null,
         {
           "fontFamily": "SourceSerif4_400Regular_Italic",
+          "fontWeight": "normal",
         },
         null,
       ]
@@ -8662,6 +8747,7 @@ exports[`family components (dark theme) new props on existing components 1`] = `
         },
         {
           "color": "#F0ECE4",
+          "fontWeight": "normal",
           "textAlign": "right",
           "writingDirection": "rtl",
         },
@@ -9662,6 +9748,7 @@ exports[`family components (light theme) FontSwatch previews each typeface 1`] =
               null,
               {
                 "fontFamily": "FrankRuhlLibre_400Regular",
+                "fontWeight": "normal",
               },
               null,
             ]
@@ -9819,6 +9906,7 @@ exports[`family components (light theme) FontSwatch previews each typeface 1`] =
               null,
               {
                 "fontFamily": "Inter_400Regular",
+                "fontWeight": "normal",
               },
               null,
             ]
@@ -10153,6 +10241,75 @@ exports[`family components (light theme) Slider 1`] = `
     <View
       style={
         {
+          "backgroundColor": "#3E7FD1",
+          "height": "100%",
+          "width": "35.714285714285715%",
+        }
+      }
+    />
+  </View>
+  <View
+    pointerEvents="none"
+    style={
+      [
+        {
+          "backgroundColor": "#3E7FD1",
+          "borderRadius": 11,
+          "height": 22,
+          "left": 0,
+          "position": "absolute",
+          "width": 22,
+        },
+        {
+          "elevation": 6,
+          "shadowColor": "#000000",
+          "shadowOffset": {
+            "height": 2,
+            "width": 0,
+          },
+          "shadowOpacity": 0.25,
+          "shadowRadius": 3.84,
+        },
+      ]
+    }
+  />
+</View>
+`;
+
+exports[`family components (light theme) Slider right to left 1`] = `
+<View
+  accessibilityLabel="Font size"
+  accessibilityRole="adjustable"
+  accessibilityValue={
+    {
+      "max": 28,
+      "min": 14,
+      "now": 19,
+    }
+  }
+  collapsable={false}
+  onLayout={[Function]}
+  style={
+    {
+      "height": 22,
+      "justifyContent": "center",
+    }
+  }
+>
+  <View
+    style={
+      {
+        "backgroundColor": "#D8D2C4",
+        "borderRadius": 2,
+        "height": 4,
+        "overflow": "hidden",
+      }
+    }
+  >
+    <View
+      style={
+        {
+          "alignSelf": "flex-end",
           "backgroundColor": "#3E7FD1",
           "height": "100%",
           "width": "35.714285714285715%",
@@ -13131,6 +13288,7 @@ exports[`family components (light theme) new props on existing components 1`] = 
                   },
                   {
                     "color": "#2A2521",
+                    "fontWeight": "normal",
                     "textAlign": "right",
                     "writingDirection": "rtl",
                   },
@@ -13448,6 +13606,7 @@ exports[`family components (light theme) new props on existing components 1`] = 
             },
             {
               "color": "#2A2521",
+              "fontWeight": "normal",
               "textAlign": "right",
               "writingDirection": "rtl",
             },
@@ -13537,11 +13696,13 @@ exports[`family components (light theme) new props on existing components 1`] = 
         {
           "color": "#2A2521",
           "fontStyle": "italic",
+          "fontWeight": "normal",
         },
         null,
         null,
         {
           "fontFamily": "SourceSerif4_400Regular_Italic",
+          "fontWeight": "normal",
         },
         null,
       ]
@@ -13561,6 +13722,7 @@ exports[`family components (light theme) new props on existing components 1`] = 
         },
         {
           "color": "#2A2521",
+          "fontWeight": "normal",
           "textAlign": "right",
           "writingDirection": "rtl",
         },

@@ -7,14 +7,25 @@ export const FontFamily = {
   // Hebrew liturgical / reading faces
   TaameyFrank: 'Taamey Frank CLM',
   TaameyFrankBold: 'TaameyFrankCLM-Bold',
+  // Shofar ships a Demi-Bold with transparent te'amim, so its bold is generated
+  // from the regular (see README).
+  Shofar: 'Shofar',
+  ShofarBold: 'Shofar Bold',
   MekorotVilna: 'Mekorot-Vilna',
+  MekorotVilnaBold: 'Mekorot-Vilna-Bold',
   EzraSIL: 'Ezra SIL SR',
+  EzraSILBold: 'Ezra SIL SR Bold',
   Hadasim: 'Hadasim CLM',
+  HadasimBold: 'Hadasim CLM Bold',
   David: 'David CLM',
+  DavidBold: 'David CLM Bold',
   // Cardo — the one Google Fonts Hebrew face with real OpenType niqqud and
   // te'amim support.
   Cardo: 'Cardo_400Regular',
   CardoBold: 'Cardo_700Bold',
+  // Cardo's own bold draws only some Hebrew letters bold; this one is
+  // generated from the regular so every letter matches (see README).
+  CardoHebrewBold: 'Cardo-Hebrew-Bold',
   // Editorial serif for the Latin/Hebrew chrome ramp (`pageHeader`, `item`).
   FrankRuhlLibre: 'FrankRuhlLibre_400Regular',
   FrankRuhlLibreBold: 'FrankRuhlLibre_700Bold',
@@ -27,6 +38,7 @@ export const FontFamily = {
   NotoSerifHebrew: 'NotoSerifHebrew_400Regular',
   NotoSerifHebrewBold: 'NotoSerifHebrew_700Bold',
   Rubik: 'Rubik',
+  RubikBold: 'Rubik-Bold',
   // Latin reading faces — translations and other long-form English (see
   // `LatinTypeface`). Each ships regular, bold and italic.
   SourceSerif4: 'SourceSerif4_400Regular',

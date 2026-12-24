@@ -4,6 +4,7 @@ import {Gesture, GestureDetector} from 'react-native-gesture-handler'
 import {SemanticColor} from '../../colors'
 import {useColorResolver} from '../../theme'
 import {useShadow} from '../../shadows'
+import {useRtl} from '../../layout'
 
 export interface SliderProps {
   value: number
@@ -12,6 +13,10 @@ export interface SliderProps {
   step?: number
   onValueChange: (value: number) => void
   accessibilityLabel: string
+  /** Runs right to left: `min` at the right end, filling leftward, as a
+   * Hebrew phone draws its own sliders. Defaults to the nearest
+   * `RtlScope`'s. */
+  rtl?: boolean
 }
 
 const THUMB_SIZE = 22
@@ -33,7 +38,9 @@ export const Slider: React.FunctionComponent<SliderProps> = ({
   step = 1,
   onValueChange,
   accessibilityLabel,
+  rtl: rtlProp,
 }) => {
+  const rtl = useRtl(rtlProp)
   const resolve = useColorResolver()
   const thumbShadow = useShadow('card')
   const [trackWidth, setTrackWidth] = useState(0)
@@ -49,7 +56,8 @@ export const Slider: React.FunctionComponent<SliderProps> = ({
 
   const valueFromX = (x: number) => {
     if (trackWidth <= 0) return value
-    const ratio = Math.min(1, Math.max(0, x / trackWidth))
+    const fromStart = rtl ? trackWidth - x : x
+    const ratio = Math.min(1, Math.max(0, fromStart / trackWidth))
     return clampAndStep(min + ratio * (max - min))
   }
 
@@ -62,9 +70,11 @@ export const Slider: React.FunctionComponent<SliderProps> = ({
 
   const ratio =
     max > min ? Math.min(1, Math.max(0, (value - min) / (max - min))) : 0
+  // How far the thumb's center is from the left edge, wherever it starts.
+  const fromLeft = (rtl ? 1 - ratio : ratio) * trackWidth
   const thumbLeft = Math.max(
     0,
-    Math.min(trackWidth - THUMB_SIZE, ratio * trackWidth - THUMB_SIZE / 2),
+    Math.min(trackWidth - THUMB_SIZE, fromLeft - THUMB_SIZE / 2),
   )
   const accent = resolve(SemanticColor.AccentPrimary)
 
@@ -90,6 +100,8 @@ export const Slider: React.FunctionComponent<SliderProps> = ({
               height: '100%',
               width: `${ratio * 100}%`,
               backgroundColor: accent,
+              // Filled from the end it starts at.
+              ...(rtl ? {alignSelf: 'flex-end' as const} : undefined),
             }}
           />
         </View>

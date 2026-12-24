@@ -11,6 +11,7 @@ import {
   ChevronLeft,
   ChevronRight,
   ChevronDown,
+  ChevronUp,
   ArrowLeft,
   Trash2,
   Navigation,
@@ -42,9 +43,30 @@ import {
   MapPin,
   GripVertical,
   CircleUserRound,
+  Play,
+  Pause,
+  RotateCcw,
+  RotateCw,
+  Headphones,
+  Shrink,
+  Sunrise,
+  CookingPot,
+  Scale,
+  BookText,
+  NotebookPen,
+  Maximize2,
+  Minimize2,
+  PanelRightClose,
+  PanelRightOpen,
+  PanelLeftClose,
+  PanelLeftOpen,
+  PanelBottomClose,
+  PanelBottomOpen,
+  Turtle,
+  Rabbit,
   LucideIcon,
 } from 'lucide-react-native'
-import {Shul, Tefillin} from './customIcons'
+import {AutoScroll, Rings, Shul, Tefillin} from './customIcons'
 import {SemanticColor} from '../../colors'
 import {useResolvedColor} from '../../theme'
 
@@ -60,6 +82,7 @@ export type IconName =
   | 'chevron-right'
   | 'chevron-back'
   | 'chevron-down'
+  | 'chevron-up'
   | 'arrow-back'
   | 'delete'
   | 'navigation'
@@ -96,6 +119,29 @@ export type IconName =
   | 'map-pin'
   | 'grip-vertical'
   | 'user'
+  | 'play'
+  | 'pause'
+  | 'skip-back'
+  | 'skip-forward'
+  | 'headphones'
+  | 'shrink'
+  | 'sunrise'
+  | 'cooking-pot'
+  | 'rings'
+  | 'scale'
+  | 'book-text'
+  | 'note'
+  | 'maximize'
+  | 'minimize'
+  | 'panel-right-close'
+  | 'panel-right-open'
+  | 'panel-left-close'
+  | 'panel-left-open'
+  | 'panel-bottom-close'
+  | 'panel-bottom-open'
+  | 'turtle'
+  | 'rabbit'
+  | 'auto-scroll'
 
 const lucideIconForName: Record<IconName, LucideIcon> = {
   'calendar-today': Calendar,
@@ -109,6 +155,7 @@ const lucideIconForName: Record<IconName, LucideIcon> = {
   'chevron-right': ChevronRight,
   'chevron-back': ChevronLeft,
   'chevron-down': ChevronDown,
+  'chevron-up': ChevronUp,
   'arrow-back': ArrowLeft,
   delete: Trash2,
   navigation: Navigation,
@@ -145,6 +192,34 @@ const lucideIconForName: Record<IconName, LucideIcon> = {
   'map-pin': MapPin,
   'grip-vertical': GripVertical,
   user: CircleUserRound,
+  play: Play,
+  pause: Pause,
+  // Lucide has no "skip 15 s" glyph: these are the circular arrows, and
+  // `TransportButton` prints the distance beside them.
+  'skip-back': RotateCcw,
+  'skip-forward': RotateCw,
+  headphones: Headphones,
+  shrink: Shrink,
+  sunrise: Sunrise,
+  'cooking-pot': CookingPot,
+  rings: Rings,
+  scale: Scale,
+  'book-text': BookText,
+  note: NotebookPen,
+  // A pane grown to take the room and back again (diagonal arrows out / in).
+  maximize: Maximize2,
+  minimize: Minimize2,
+  // A pane folded to a strip at that edge, and opened from it.
+  'panel-right-close': PanelRightClose,
+  'panel-right-open': PanelRightOpen,
+  'panel-left-close': PanelLeftClose,
+  'panel-left-open': PanelLeftOpen,
+  'panel-bottom-close': PanelBottomClose,
+  'panel-bottom-open': PanelBottomOpen,
+  // Slow and fast, at either end of a speed control.
+  turtle: Turtle,
+  rabbit: Rabbit,
+  'auto-scroll': AutoScroll,
 }
 
 // Lucide draws line glyphs only; an "active" icon (a saved bookmark) is the
@@ -152,6 +227,8 @@ const lucideIconForName: Record<IconName, LucideIcon> = {
 const filledIcons: Partial<Record<IconName, true>> = {
   bookmark: true,
   star: true,
+  play: true,
+  pause: true,
 }
 
 export interface IconProps {

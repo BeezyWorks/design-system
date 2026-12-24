@@ -131,7 +131,7 @@ export const HebrewLabels: Story = {
   ),
 }
 
-/** Narrow container: long labels shrink (down to 0.8x) instead of wrapping. */
+/** Narrow container: long labels shrink or scroll. */
 export const Narrow320: Story = {
   render: () => (
     <View style={{width: 320}}>
@@ -202,9 +202,8 @@ export const LargeFullWidth: Story = {
   },
 }
 
-/** Labels too long to share the card's width wrap onto more lines of the
- * track rather than running off it. */
-export const WrapsInANarrowCard: Story = {
+/** Labels too long to share the card's width: the track scrolls sideways. */
+export const ScrollsInANarrowCard: Story = {
   render: () => (
     <View style={{width: 260}}>
       <SettingsCard>

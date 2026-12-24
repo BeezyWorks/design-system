@@ -49,10 +49,14 @@ export const GlassIconButton: React.FunctionComponent<GlassIconButtonProps> = ({
   // second glass here would show as a bubble inside a bubble.
   if (!inline && liquidGlass) return button
 
+  // The glass is a backdrop behind the Pressable, not its parent: an
+  // interactive GlassView laid out inline claims the touch for its own
+  // shimmer and the Pressable inside never sees it.
   const content = liquidGlass ? (
-    <GlassView glassEffectStyle="regular" isInteractive style={styles.circle}>
+    <View style={styles.circle}>
+      <GlassView glassEffectStyle="regular" style={StyleSheet.absoluteFill} pointerEvents="none" />
       {button}
-    </GlassView>
+    </View>
   ) : (
     <View
       style={[
@@ -76,46 +80,6 @@ export const GlassIconButton: React.FunctionComponent<GlassIconButtonProps> = ({
   )
 }
 
-export interface GlassIconGroupProps {
-  buttons: {name: IconName; onPress: () => void; accessibilityLabel?: string}[]
-}
-
-/** Several icon buttons sharing one glass capsule, for a JS header: the
- * trailing counterpart of `GlassBackButton`. A single one is the same circle. */
-export const GlassIconGroup: React.FunctionComponent<GlassIconGroupProps> = ({
-  buttons,
-}) => {
-  const resolve = useColorResolver()
-  const cardShadow = useShadow('card')
-  if (buttons.length === 0) return null
-  const content = buttons.map(({name, onPress, accessibilityLabel}, index) => (
-    <Pressable
-      key={`${name}-${index}`}
-      onPress={onPress}
-      accessibilityRole="button"
-      accessibilityLabel={accessibilityLabel}
-      style={({pressed}) => [styles.pressable, pressed && styles.pressed]}
-    >
-      <Icon name={name} size={iconSize} color={SemanticColor.TextPrimary} />
-    </Pressable>
-  ))
-  return isLiquidGlassAvailable() ? (
-    <GlassView glassEffectStyle="regular" isInteractive style={styles.group}>
-      {content}
-    </GlassView>
-  ) : (
-    <View
-      style={[
-        styles.group,
-        cardShadow,
-        {backgroundColor: resolve(SemanticColor.SurfaceCard)},
-      ]}
-    >
-      {content}
-    </View>
-  )
-}
-
 export type GlassBackButtonProps = Omit<GlassIconButtonProps, 'name'>
 
 /** The app-wide back button: a `GlassIconButton` with the platform's back
@@ -132,12 +96,6 @@ export const GlassBackButton: React.FunctionComponent<GlassBackButtonProps> = (
 const styles = StyleSheet.create({
   circle: {
     width: buttonSize,
-    height: buttonSize,
-    borderRadius: buttonSize / 2,
-    overflow: 'hidden',
-  },
-  group: {
-    flexDirection: 'row',
     height: buttonSize,
     borderRadius: buttonSize / 2,
     overflow: 'hidden',

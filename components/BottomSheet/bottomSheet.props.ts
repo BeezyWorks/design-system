@@ -8,7 +8,9 @@ export interface BottomSheetProps {
    * title style. */
   titleNode?: React.ReactNode
   /** Custom header-row actions (e.g. Cancel/Save) — absent for every
-   * existing sheet, which keeps the plain centered-title-only look. */
+   * existing sheet, which keeps the plain centered-title-only look. On a
+   * `fullScreen` sheet `headerLeft` sits beside the close (X), so a header
+   * with actions on both sides keeps its centered title clear. */
   headerLeft?: React.ReactNode
   headerRight?: React.ReactNode
   /** Cover the whole screen instead of rising as a partial sheet, with an

@@ -6,6 +6,10 @@ import {useColorResolver, ColorResolver} from '../../theme'
 import {SlideIndicator} from '../SlideIndicator'
 import {useHeaderFontFamily} from '../../typography'
 
+// How far (dp) a finger has to move down before the header's swipe-to-
+// dismiss takes the touch from whatever button it started on.
+const PAN_SLOP = 8
+
 // Raw RN `Text` rather than `@design`'s `Text`: the title uses a legacy
 // 600-weight 22px style with no equivalent step on the chrome type ramp.
 export const BottomSheetHeader = ({
@@ -21,7 +25,13 @@ export const BottomSheetHeader = ({
   const fontFamily = useHeaderFontFamily()
   const panResponder = useRef(
     PanResponder.create({
-      onMoveShouldSetPanResponder: () => true,
+      // Only a real downward drag takes the touch. Claiming on any move
+      // stole taps from the header's own buttons (Cancel/Save) on phones
+      // whose screens report a pixel or two of jitter during a tap
+      // (seen on a Galaxy S10e): the press never fired and the sheet just
+      // sprang back.
+      onMoveShouldSetPanResponder: (_e, gesture) =>
+        gesture.dy > PAN_SLOP && Math.abs(gesture.dy) > Math.abs(gesture.dx),
       onPanResponderMove: (e, gesture) => {
         onPan(gesture.dy)
       },

@@ -5,13 +5,16 @@ import {SemanticColor} from '../../colors'
 import {useColorResolver, ColorResolver} from '../../theme'
 import {layout} from '../../layout'
 import {Icon, IconName} from '../Icon'
-import {GlassBackButton, GlassIconGroup} from '../GlassIconButton'
+import {GlassBackButton} from '../GlassIconButton'
+import {GlassSurface} from '../GlassSurface'
+import {IconButton} from '../IconButton'
 import {Text} from '../Text'
 
 export interface HeaderAction {
   icon: IconName
   onPress: () => void
-  accessibilityLabel?: string
+  /** Accessibility label, used by the phone layout's icon buttons. */
+  label?: string
 }
 
 // The color at zero alpha, so the fade doesn't pass through gray on iOS.
@@ -31,6 +34,9 @@ export interface HeaderProps {
   /** Makes the title area tappable (e.g. to open a section picker). In the
    * wide layout it also shows a chevron and the subtitle. */
   onTitlePress?: () => void
+  /** True while the picker opened by `onTitlePress` is showing; flips the
+   * chevron to point up. */
+  titleOpen?: boolean
   /** Shows a back button. */
   onBack?: () => void
   /** The back button's accessibility label. */
@@ -44,6 +50,9 @@ export interface HeaderProps {
   /** `floating` only: whether the fade is drawn. Turn it off while the content
    * is at its top, so a title there isn't dimmed. Default `true`. */
   fade?: boolean
+  /** Leads the phone layout's action pill, for a control that isn't a plain
+   * icon button (the mizrach compass). */
+  accessory?: React.ReactNode
   /** The roomier layout for wide windows (iPad, desktop): the title becomes
    * a button with a chevron, icons get padded hit areas. */
   wide?: boolean
@@ -91,11 +100,13 @@ export const Header = ({
   subtitle,
   center,
   onTitlePress,
+  titleOpen = false,
   onBack,
   backLabel = 'Back',
   actions = [],
   floating = false,
   fade = true,
+  accessory,
   wide = false,
   translateY = 0,
   children,
@@ -148,7 +159,7 @@ export const Header = ({
             {!!onTitlePress && (
               <View style={styles.titleChevron}>
                 <Icon
-                  name="chevron-down"
+                  name={titleOpen ? 'chevron-up' : 'chevron-down'}
                   size={14}
                   color={SemanticColor.TextPrimary}
                 />
@@ -188,7 +199,7 @@ export const Header = ({
                       ]}
                     >
                       <Icon
-                        name="chevron-down"
+                        name={titleOpen ? 'chevron-up' : 'chevron-down'}
                         size={14}
                         color={SemanticColor.TextAccent}
                       />
@@ -196,7 +207,7 @@ export const Header = ({
                   </View>
                 ) : (
                   <Icon
-                    name="chevron-down"
+                    name={titleOpen ? 'chevron-up' : 'chevron-down'}
                     size={14}
                     color={SemanticColor.TextAccent}
                   />
@@ -216,37 +227,43 @@ export const Header = ({
           />
         </View>
       )}
-      {floating ? (
-        <View style={!wide && styles.backSlot}>
-          <GlassIconGroup
-            buttons={actions.map(({icon, ...action}) => ({
-              name: icon,
-              ...action,
-            }))}
-          />
+      {wide && !floating ? (
+        <View style={[styles.buttonBox, styles.buttonBoxWide]}>
+          {actions.map(({icon, onPress}, index) => (
+            <WideIconButton
+              key={`${icon}-${index}`}
+              name={icon}
+              onPress={onPress}
+              color={SemanticColor.TextPrimary}
+              styles={styles}
+            />
+          ))}
         </View>
       ) : (
-        <View style={[styles.buttonBox, wide && styles.buttonBoxWide]}>
-          {actions.map(({icon, onPress}, index) =>
-            wide ? (
-              <WideIconButton
-                key={`${icon}-${index}`}
-                name={icon}
-                onPress={onPress}
-                color={SemanticColor.TextPrimary}
-                styles={styles}
-              />
-            ) : (
-              <Pressable
-                key={`${icon}-${index}`}
-                style={styles.icon}
-                onPress={onPress}
-              >
-                <Icon name={icon} color={SemanticColor.TextAccent} />
-              </Pressable>
-            ),
-          )}
-        </View>
+        (actions.length > 0 || !!accessory) && (
+          // Glass, like the back button opposite.
+          <View style={!wide && styles.actionsSlot}>
+            <GlassSurface
+              direction="row"
+              align="center"
+              radius="full"
+              height={40}
+            >
+              {accessory}
+              {actions.map(({icon, onPress, label}, index) => (
+                <IconButton
+                  key={`${icon}-${index}`}
+                  name={icon}
+                  size={20}
+                  padding="sm"
+                  color={SemanticColor.TextAccent}
+                  onPress={onPress}
+                  accessibilityLabel={label ?? icon}
+                />
+              ))}
+            </GlassSurface>
+          </View>
+        )
       )}
       {children}
     </View>
@@ -342,8 +359,9 @@ const styleCreator = (resolve: ColorResolver) =>
     buttonBoxWide: {
       gap: 6,
     },
-    icon: {
-      padding: 16,
+    // Mirrors the back button's margin on the other edge.
+    actionsSlot: {
+      marginHorizontal: 8,
     },
     wideIconButton: {
       padding: 9,

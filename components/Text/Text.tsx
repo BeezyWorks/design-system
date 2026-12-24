@@ -11,7 +11,7 @@ import {
   useTypeStyle,
   useContentTypeStyle,
 } from '../../typography'
-import {SemanticColor} from '../../colors'
+import {SemanticColor, fadeColor} from '../../colors'
 import {useColorResolver, useContentText} from '../../theme'
 import {useRtl} from '../../layout'
 import {
@@ -26,6 +26,9 @@ import {
 export type TextAlign = 'auto' | 'left' | 'right' | 'center' | 'justify'
 
 const HAS_LATIN = /[A-Za-z]/
+
+/** How much of its color `faded` text keeps: the step from primary to secondary text. */
+const FADED_ALPHA = 0.5
 
 // react-native-web wants the CSS shorthand; native the separate props.
 const photoShadow = (color: string) =>
@@ -92,6 +95,10 @@ export interface TextProps extends Pick<
   underline?: boolean | SemanticColor
   /** A wash behind the text — a tinted span among running text. */
   highlight?: SemanticColor
+  /** Half its color: a word being held, or whose dictionary card is open.
+   * No box or wash, so nothing clips the nikud, and colored text fades in its
+   * own hue. (Opacity can't be set on a nested text span on native.) */
+  faded?: boolean
   /** A small raised mark beside text (a footnote label). Lift is real on
    * the web; on native the mark is just smaller, as RN has no baseline
    * shift. */
@@ -115,6 +122,7 @@ export const Text: React.FunctionComponent<TextProps> = ({
   underline,
   highlight,
   superscript,
+  faded,
   ...textProps
 }) => {
   const script: ContentScript = content === 'latin' ? 'latin' : 'hebrew'
@@ -134,11 +142,15 @@ export const Text: React.FunctionComponent<TextProps> = ({
     HAS_LATIN.test(children)
 
   const base = content ? contentStyle : chromeStyle
-  const resolvedColor = color
+  const fullColor = color
     ? resolve(color)
     : onPhoto
       ? resolve(SemanticColor.TextOnPhoto)
       : base.color
+  const resolvedColor =
+    faded && typeof fullColor === 'string'
+      ? fadeColor(fullColor, FADED_ALPHA)
+      : fullColor
 
   // Latin faces ship real bold/italic cuts — switch family rather than
   // asking the platform to synthesize them (which custom fonts on iOS
@@ -163,10 +175,11 @@ export const Text: React.FunctionComponent<TextProps> = ({
       : undefined
 
   // An explicit face carries its own weight. Android can't find a bold
-  // weight of a single-cut custom family and drops to the system font, so a
-  // bold variant (e.g. `titleLarge` in `FontSwatch`) must not leak through.
-  const androidPlainWeight =
-    Platform.OS === 'android' ? {fontWeight: 'normal' as const} : null
+  // weight of a single-cut custom family and drops to the system font; iOS
+  // layers a synthetic bold over a Bold face, smearing some Hebrew letters
+  // heavier than others. So a bold variant (e.g. `titleLarge` in
+  // `FontSwatch`) must not leak through on either.
+  const plainWeight = {fontWeight: 'normal' as const}
 
   return (
     <NativeText
@@ -175,6 +188,11 @@ export const Text: React.FunctionComponent<TextProps> = ({
         base,
         {
           color: resolvedColor,
+          // A token that names its own face (e.g. `pageHeader` on Frank Ruhl
+          // Libre Bold) already carries its weight; Android drops to the
+          // system font, and iOS double-bolds, when a custom family is also
+          // given a weight.
+          ...(base.fontFamily ? plainWeight : null),
           ...(scopedRtl && {textAlign: 'right'}),
           ...(latinLabel && {writingDirection: 'ltr'}),
           ...(rtl && {writingDirection: 'rtl', textAlign: 'right'}),
@@ -206,7 +224,7 @@ export const Text: React.FunctionComponent<TextProps> = ({
               fontFamily:
                 boldFace ??
                 (typeface ? typefaceFontFamily[typeface] : latinFamily),
-              ...androidPlainWeight,
+              ...plainWeight,
             }
           : null,
         rashiScript
@@ -214,7 +232,7 @@ export const Text: React.FunctionComponent<TextProps> = ({
               fontFamily: bold
                 ? FontFamily.NotoRashiHebrewBold
                 : FontFamily.NotoRashiHebrew,
-              ...androidPlainWeight,
+              ...plainWeight,
             }
           : null,
       ]}
