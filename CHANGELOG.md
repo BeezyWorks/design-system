@@ -1,3 +1,10 @@
+# [0.58.0](https://github.com/BeezyWorks/design-system/compare/v0.57.0...v0.58.0) (2026-12-28)
+
+
+### Features
+
+* **text:** add ktav stam faces and exact-size text ([#93](https://github.com/BeezyWorks/design-system/issues/93)) ([ae30ee1](https://github.com/BeezyWorks/design-system/commit/ae30ee1ea1610c30a46515b6994b042fa991fa8c))
+
 # [0.57.0](https://github.com/BeezyWorks/design-system/compare/v0.56.5...v0.57.0) (2026-12-24)
 
 
