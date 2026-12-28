@@ -54,6 +54,8 @@ export const DesignFonts = {
   [FontFamily.DavidBold]: require('../assets/fonts/david-bold.otf'),
   [FontFamily.Rubik]: require('../assets/fonts/rubik.ttf'),
   [FontFamily.RubikBold]: require('../assets/fonts/rubik-bold.ttf'),
+  [FontFamily.StamAshkenaz]: require('../assets/fonts/stam-ashkenaz.ttf'),
+  [FontFamily.StamSefarad]: require('../assets/fonts/stam-sefarad.ttf'),
   [FontFamily.SiddurIcons]: require('../assets/fonts/SiddurIcons.ttf'),
   [FontFamily.FrankRuhlLibre]: FrankRuhlLibre_400Regular,
   [FontFamily.FrankRuhlLibreBold]: FrankRuhlLibre_700Bold,

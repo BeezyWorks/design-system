@@ -17,9 +17,11 @@ import {useRtl} from '../../layout'
 import {
   FontFamily,
   LatinTypeface,
+  StamScript,
   Typeface,
   boldFontFamily,
   latinTypefaceFontFamily,
+  stamFontFamily,
   typefaceFontFamily,
 } from '../../typography'
 
@@ -91,6 +93,14 @@ export interface TextProps extends Pick<
    * commentary) when the user has ktav Rashi enabled — independent of
    * `typeface` since it's a script choice, not a Hebrew display face. */
   rashiScript?: boolean
+  /** Sets the text in ktav STaM, as a sefer Torah is written. The faces have
+   * only letters: strip nikud and te'amim first. */
+  stam?: StamScript
+  /** An exact size in px, for text fitted to a measure (a line of a sefer
+   * Torah) rather than set at the user's reading size. */
+  size?: number
+  /** An exact line height in px, to go with `size`. */
+  lineHeight?: number
   /** Underlines the text, in this color (default: the text color). */
   underline?: boolean | SemanticColor
   /** A wash behind the text — a tinted span among running text. */
@@ -119,6 +129,9 @@ export const Text: React.FunctionComponent<TextProps> = ({
   typeface,
   latinTypeface,
   rashiScript,
+  stam,
+  size,
+  lineHeight,
   underline,
   highlight,
   superscript,
@@ -235,6 +248,8 @@ export const Text: React.FunctionComponent<TextProps> = ({
               ...plainWeight,
             }
           : null,
+        ...(stam ? [{fontFamily: stamFontFamily[stam], ...plainWeight}] : []),
+        ...(size ? [{fontSize: size, lineHeight}] : []),
       ]}
     >
       {latinLabel ? LRM + children : children}

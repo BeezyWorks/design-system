@@ -1,7 +1,7 @@
 import React from 'react'
 import type {Meta, StoryObj} from '@storybook/react-native-web-vite'
 import {SemanticColor} from '../../colors'
-import {TypeVariant, Typeface} from '../../typography'
+import {StamScript, TypeVariant, Typeface} from '../../typography'
 import {Stack} from '../Stack'
 import {Text} from './Text'
 
@@ -109,4 +109,15 @@ export const HebrewTypefaces: Story = {
 
 export const RashiScript: Story = {
   args: {rashiScript: true, children: 'פירוש רש״י על התורה'},
+}
+
+/** Ktav STaM, the script of a sefer Torah: letters only, at an exact size. */
+export const Stam: Story = {
+  args: {
+    stam: StamScript.Ashkenaz,
+    size: 28,
+    lineHeight: 48,
+    rtl: true,
+    children: 'בראשית ברא אלהים את השמים ואת הארץ',
+  },
 }
