@@ -53,6 +53,10 @@ export const FontFamily = {
   Inter: 'Inter_400Regular',
   InterBold: 'Inter_700Bold',
   InterItalic: 'Inter_400Regular_Italic',
+  // Ktav STaM, the script of a sefer Torah: letters only, no nikud or
+  // te'amim (see `Text`'s `stam`).
+  StamAshkenaz: 'Stam Ashkenaz CLM',
+  StamSefarad: 'Stam Sefarad CLM',
   // Registered but not yet wired to a token or a selectable typeface.
   SiddurIcons: 'SiddurIcons',
 } as const

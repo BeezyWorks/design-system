@@ -97,6 +97,19 @@ export const latinTypefaceFontFamily: Record<
   },
 }
 
+/** The scribal traditions of ktav STaM (the script of a sefer Torah) the
+ * design system has a face for. Persisted by value, like `Typeface`. */
+export const StamScript = {
+  Ashkenaz: 'Ashkenaz',
+  Sefarad: 'Sefarad',
+} as const
+export type StamScript = (typeof StamScript)[keyof typeof StamScript]
+
+export const stamFontFamily: Record<StamScript, FontFamily> = {
+  [StamScript.Ashkenaz]: FontFamily.StamAshkenaz,
+  [StamScript.Sefarad]: FontFamily.StamSefarad,
+}
+
 /** The serif for header roles in the editorial ramp (`pageHeader`,
  * `sectionHeader`, `itemHeader`). Both draw Latin and Hebrew as a pair. */
 export const HeaderTypeface = {
