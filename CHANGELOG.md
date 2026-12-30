@@ -1,3 +1,10 @@
+## [0.59.1](https://github.com/BeezyWorks/design-system/compare/v0.59.0...v0.59.1) (2026-12-30)
+
+
+### Bug Fixes
+
+* **keyboard-avoider:** measure again once a sliding sheet settles ([#95](https://github.com/BeezyWorks/design-system/issues/95)) ([52976e5](https://github.com/BeezyWorks/design-system/commit/52976e53ec5ff4bb40e6daf6dc9361f75068c610))
+
 # [0.59.0](https://github.com/BeezyWorks/design-system/compare/v0.58.0...v0.59.0) (2026-12-30)
 
 
