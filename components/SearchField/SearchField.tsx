@@ -12,7 +12,12 @@ import {Touchable} from '../Touchable'
 
 export interface SearchFieldProps extends Pick<
   TextInputProps,
-  'placeholder' | 'value' | 'onChangeText' | 'autoFocus' | 'testID'
+  | 'placeholder'
+  | 'value'
+  | 'onChangeText'
+  | 'onSubmitEditing'
+  | 'autoFocus'
+  | 'testID'
 > {
   /** Announced by screen readers for the field. */
   accessibilityLabel?: string
