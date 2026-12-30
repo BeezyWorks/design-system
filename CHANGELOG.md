@@ -1,3 +1,10 @@
+# [0.59.0](https://github.com/BeezyWorks/design-system/compare/v0.58.0...v0.59.0) (2026-12-30)
+
+
+### Features
+
+* **screen:** scroll to the bottom edge, ltr settings cards, search submit ([#94](https://github.com/BeezyWorks/design-system/issues/94)) ([d993f9a](https://github.com/BeezyWorks/design-system/commit/d993f9a50a573c76e59d892307056f32c6e4de9a))
+
 # [0.58.0](https://github.com/BeezyWorks/design-system/compare/v0.57.0...v0.58.0) (2026-12-28)
 
 
