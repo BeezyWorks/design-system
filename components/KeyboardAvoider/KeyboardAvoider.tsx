@@ -1,5 +1,6 @@
 import React, {useEffect, useRef, useState} from 'react'
 import {
+  Dimensions,
   Keyboard,
   KeyboardEvent,
   LayoutAnimation,
@@ -17,6 +18,9 @@ export interface KeyboardAvoiderProps {
   children: React.ReactNode
 }
 
+/** Long enough for a sheet that slides in with its field focused to settle. */
+const SETTLE_MS = 400
+
 /** Lifts its content above the software keyboard so a focused field isn't
  * covered: bottom padding of however much of the avoider the keyboard
  * covers. Fills its parent, so put it around the screen/sheet body that
@@ -26,9 +30,11 @@ export interface KeyboardAvoiderProps {
  * The overlap is measured in window coordinates, so it is right wherever the
  * avoider sits — under a sheet's header and safe-area inset too. (RN's
  * `KeyboardAvoidingView` measures its frame relative to its parent and so
- * under-lifts anything not at the top of the screen.) Padding is used on
- * both platforms: the app is edge-to-edge on Android, so the window no
- * longer resizes for the keyboard. */
+ * under-lifts anything not at the top of the screen.) A sheet still sliding
+ * in measures below the window, so the overlap is capped at the screen's
+ * bottom and measured again once it has settled. Padding is used on both
+ * platforms: the app is edge-to-edge on Android, so the window no longer
+ * resizes for the keyboard. */
 export const KeyboardAvoider: React.FunctionComponent<KeyboardAvoiderProps> = ({
   offset = 0,
   enabled = true,
@@ -57,16 +63,24 @@ export const KeyboardAvoider: React.FunctionComponent<KeyboardAvoiderProps> = ({
         return next
       })
     }
-    const onChange = (e: KeyboardEvent) => {
+    let settle: ReturnType<typeof setTimeout> | undefined
+    const measure = (e: KeyboardEvent) => {
       const keyboardTop = e.endCoordinates.screenY - offset
-      const view = ref.current
-      if (!view) return
+      const most = Dimensions.get('screen').height - keyboardTop
       // Padding is inside the view, so its frame stays put as it changes.
-      view.measureInWindow((_x, y, _w, height) =>
-        apply(Math.max(y + height - keyboardTop, 0), e),
+      ref.current?.measureInWindow((_x, y, _w, height) =>
+        apply(Math.min(Math.max(y + height - keyboardTop, 0), most), e),
       )
     }
-    const onHide = (e?: KeyboardEvent) => apply(0, e)
+    const onChange = (e: KeyboardEvent) => {
+      clearTimeout(settle)
+      measure(e)
+      settle = setTimeout(() => measure(e), SETTLE_MS)
+    }
+    const onHide = (e?: KeyboardEvent) => {
+      clearTimeout(settle)
+      apply(0, e)
+    }
     const subs =
       Platform.OS === 'ios'
         ? [
@@ -77,7 +91,10 @@ export const KeyboardAvoider: React.FunctionComponent<KeyboardAvoiderProps> = ({
             Keyboard.addListener('keyboardDidShow', onChange),
             Keyboard.addListener('keyboardDidHide', onHide),
           ]
-    return () => subs.forEach((s) => s.remove())
+    return () => {
+      clearTimeout(settle)
+      subs.forEach((s) => s.remove())
+    }
   }, [enabled, offset])
 
   return (
