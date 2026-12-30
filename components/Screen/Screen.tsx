@@ -1,6 +1,10 @@
 import React, {createContext, useContext} from 'react'
 import {Platform, StyleSheet, View, useWindowDimensions} from 'react-native'
-import {Edge, SafeAreaView} from 'react-native-safe-area-context'
+import {
+  Edge,
+  SafeAreaInsetsContext,
+  SafeAreaView,
+} from 'react-native-safe-area-context'
 import {
   TAB_BAR_CONTENT_GAP,
   SIDE_NAV_CONTENT_GAP,
@@ -25,6 +29,12 @@ export interface ScreenProps {
    * caps it, for a screen whose header spans the window and which caps its
    * own column. Unset, only web gets the `content` cap. */
   width?: 'content' | 'reader' | 'wide' | 'full'
+  /** Lets content scroll behind the home indicator to the real bottom of the
+   * screen, instead of being cut off in a line above it. The inset moves into
+   * `useScreenBottomInset()`: `ScrollStack` pads its last item with it, and
+   * anything pinned to the bottom must add it itself. Leave it off inside a
+   * tab navigator, whose bar already owns that edge. */
+  edgeToEdge?: boolean
   /** A panel docked beside the content column, outside its width cap —
    * e.g. a `DetailOverlay` on a wide layout. */
   aside?: React.ReactNode
@@ -63,6 +73,7 @@ export const Screen: React.FunctionComponent<ScreenProps> = ({
   children,
   hasNativeHeader,
   width,
+  edgeToEdge,
   aside,
 }) => {
   const resolve = useColorResolver()
@@ -87,8 +98,14 @@ export const Screen: React.FunctionComponent<ScreenProps> = ({
   // the docked bar on Android/web already reserves its own space in the
   // tab navigator's layout, so adding this there just leaves a dead gap
   // above a bar that was never covering anything.
+  const toEdge = !!edgeToEdge && !insideTabs && !isWeb
+  const safeArea = useContext(SafeAreaInsetsContext)
   const bottomInset =
-    isFloatingTabBar && insideTabs ? tabBarHeight! + TAB_BAR_CONTENT_GAP : 0
+    isFloatingTabBar && insideTabs
+      ? tabBarHeight! + TAB_BAR_CONTENT_GAP
+      : toEdge
+        ? (safeArea?.bottom ?? 0)
+        : 0
   // A docked bar (Android) already pads itself above the system navigation,
   // so a screen above it taking that inset too leaves a dead strip between
   // its content and the bar.
@@ -119,7 +136,7 @@ export const Screen: React.FunctionComponent<ScreenProps> = ({
   return (
     <Container
       style={style.base}
-      edges={isWeb ? undefined : edges(!hasNativeHeader, !aboveDockedBar)}
+      edges={isWeb ? undefined : edges(!hasNativeHeader, !aboveDockedBar && !toEdge)}
     >
       <View style={style.wrapper}>
         <View style={style.content}>
